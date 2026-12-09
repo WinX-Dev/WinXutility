@@ -1,3 +1,16 @@
+<img width="2304" height="1728" alt="Utility3" src="https://github.com/user-attachments/assets/1e3182b5-d16a-4adf-b6a6-0e9cc225d9ed" />
+<img width="2304" height="1728" alt="Utility2" src="https://github.com/user-attachments/assets/7b2774ad-03b0-47a4-bfcd-03ae5f4d8f57" />
+<img width="2304" height="1728" alt="Utility1" src="https://github.com/user-attachments/assets/d739f1fb-538e-4e90-a1de-e007aefb84c3" />
+<img width="2304" height="1728" alt="Utility4" src="https://github.com/user-attachments/assets/4d6de8ae-bd3e-4237-8bb2-2fecb2453762" />
+## Preview
+
+### Main Interface (Dark Mode)
+![WinX Utility ProTweaks](LINK_GAMBAR_UTILITY2)
+
+### Asynchronous Hardware & Tweak Scanner
+| Dark Mode | Light Mode |
+| :---: | :---: |
+| ![Splash Dark](LINK_GAMBAR_UTILITY1) | ![Splash Light](LINK_GAMBAR_UTILITY3) |
 # WinX Utility v3.2
 
 Unified **5-in-1** portable Windows 10 & Windows 11 optimization, cleaner, and restore suite powered by PowerShell 5.1 + WPF Monochrome Studio, paired with a web release portal and interactive Full Suite Profile builder.
