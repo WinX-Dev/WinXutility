@@ -1,0 +1,325 @@
+[
+  {
+    "id": "01",
+    "category": "KERNEL",
+    "title": "Disable Dynamic Tick (bcdedit disabledynamictick = yes)",
+    "target": "bcdedit /set {current} disabledynamictick yes (Reboot)",
+    "restore": "Restore -> bcdedit /deletevalue {current} disabledynamictick",
+    "search": "01 kernel bcdedit dynamic tick disabledynamictick timer",
+    "presets": ["gaming", "audio", "storage"],
+    "requiresReboot": true
+  },
+  {
+    "id": "02",
+    "category": "KERNEL",
+    "title": "Enhanced TSC Sync Policy (bcdedit tscsyncpolicy = enhanced)",
+    "target": "bcdedit /set {current} tscsyncpolicy enhanced (Reboot)",
+    "restore": "Restore -> bcdedit /deletevalue {current} tscsyncpolicy",
+    "search": "02 kernel bcdedit tsc sync policy tscsyncpolicy cpu multi core",
+    "presets": ["gaming", "storage"],
+    "requiresReboot": true
+  },
+  {
+    "id": "03",
+    "category": "KERNEL",
+    "title": "CSRSS Input Compositor High Priority (IFEO PerfOptions)",
+    "target": "HKLM\\...\\IFEO\\csrss.exe\\PerfOptions -> Cpu=3, Io=3",
+    "restore": "Restore -> Remove csrss.exe\\PerfOptions",
+    "search": "03 kernel csrss input priority ifeo perfoptions mouse window",
+    "presets": ["safe", "gaming", "audio", "storage"],
+    "requiresReboot": true
+  },
+  {
+    "id": "04",
+    "category": "KERNEL",
+    "title": "DWM Window Compositor High Priority (IFEO PerfOptions)",
+    "target": "HKLM\\...\\IFEO\\dwm.exe\\PerfOptions -> Cpu=3, Io=3",
+    "restore": "Restore -> Remove dwm.exe\\PerfOptions",
+    "search": "04 kernel dwm desktop window manager priority ifeo perfoptions",
+    "presets": ["safe", "gaming", "storage"],
+    "requiresReboot": true
+  },
+  {
+    "id": "05",
+    "category": "KERNEL",
+    "title": "CPU Performance Boost Mode = Aggressive (AC)",
+    "target": "powercfg 54533251-... / be337238-... = 2 (Aggressive AC)",
+    "restore": "Restore -> PerfBoostMode AC = 1 (Enabled)",
+    "search": "05 kernel cpu boost mode aggressive be337238 turbo powercfg",
+    "presets": ["gaming", "audio", "storage"],
+    "laptopCaution": "Aggressive turbo on AC increases laptop fan speed and thermal output.",
+    "requiresReboot": false
+  },
+  {
+    "id": "06",
+    "category": "KERNEL",
+    "title": "Zero Foreground Lock Timeout (ForegroundLockTimeout = 0)",
+    "target": "HKCU\\Control Panel\\Desktop -> ForegroundLockTimeout = 0",
+    "restore": "Restore -> ForegroundLockTimeout = 200000",
+    "search": "06 kernel foreground lock timeout focus alt tab delay",
+    "presets": ["safe", "gaming", "audio"],
+    "requiresReboot": false
+  },
+  {
+    "id": "07",
+    "category": "KERNEL",
+    "title": "Instant Shell Menus & Fast Clean App Exit",
+    "target": "Desktop -> MenuShowDelay=0, WaitToKill/Hung=2000, AutoEndTasks=1",
+    "restore": "Restore -> MenuShowDelay=400, Remove timeout overrides",
+    "search": "07 kernel menushowdelay waittokillapptimeout hungapptimeout shell fast",
+    "presets": ["safe", "gaming"],
+    "requiresReboot": false
+  },
+  {
+    "id": "08",
+    "category": "NET",
+    "title": "Disable Nagle Algorithm Per-NIC (TcpAckFrequency / TCPNoDelay)",
+    "target": "Tcpip\\Parameters\\Interfaces\\{NIC} -> TcpAckFrequency=1, TCPNoDelay=1",
+    "restore": "Restore -> Remove TcpAckFrequency & TCPNoDelay",
+    "search": "08 net nagle tcpackfrequency tcpnodelay packet latency gaming",
+    "presets": ["safe", "gaming", "network"],
+    "requiresReboot": false
+  },
+  {
+    "id": "09",
+    "category": "NET",
+    "title": "Disable Receive Segment Coalescing (RSC) on Active NICs",
+    "target": "Disable-NetAdapterRsc -Name * (IPv4 & IPv6 RSC Off)",
+    "restore": "Restore -> Enable-NetAdapterRsc -Name *",
+    "search": "09 net rsc receive segment coalescing netadapter packet batch",
+    "presets": ["gaming", "network"],
+    "requiresReboot": false
+  },
+  {
+    "id": "10",
+    "category": "NET",
+    "title": "Disable NIC Interrupt Moderation (*InterruptModeration = 0)",
+    "target": "Class\\{4d36e972-...}\\*\\ -> *InterruptModeration = 0",
+    "restore": "Restore -> *InterruptModeration = 1 (Enabled)",
+    "search": "10 net nic interrupt moderation ethernet ping jitter",
+    "presets": ["gaming", "network"],
+    "requiresReboot": false
+  },
+  {
+    "id": "11",
+    "category": "NET",
+    "title": "Disable NIC Ethernet Flow Control (*FlowControl = 0)",
+    "target": "Class\\{4d36e972-...}\\*\\ -> *FlowControl = 0",
+    "restore": "Restore -> *FlowControl = 3 (Rx & Tx Enabled)",
+    "search": "11 net nic flow control pause frames ethernet lan",
+    "presets": ["network"],
+    "requiresReboot": false
+  },
+  {
+    "id": "12",
+    "category": "NET",
+    "title": "TCP Global Stack Tuning (Timestamps Off, ECN Off, Normal)",
+    "target": "Set-NetTCPSetting / netsh int tcp -> Timestamps=Off, ECN=Off",
+    "restore": "Restore -> TCP Timestamps=Enabled/Default, ECN=Default",
+    "search": "12 net tcp timestamps ecn autotuninglevel netsh internet",
+    "presets": ["safe", "gaming", "network"],
+    "requiresReboot": false
+  },
+  {
+    "id": "13",
+    "category": "NET",
+    "title": "Ephemeral TCP Port Range & Fast Reuse (MaxUserPort=65534)",
+    "target": "Tcpip\\Parameters -> MaxUserPort=65534, TcpTimedWaitDelay=30",
+    "restore": "Restore -> Remove MaxUserPort & TcpTimedWaitDelay",
+    "search": "13 net maxuserport tcptimedwaitdelay ephemeral ports socket reuse",
+    "presets": ["safe", "gaming", "network"],
+    "requiresReboot": false
+  },
+  {
+    "id": "14",
+    "category": "NET",
+    "title": "AFD Fast Datagram MTU Thresholds (1500 Bytes)",
+    "target": "AFD\\Parameters -> FastSendDatagramThreshold=1500, FastCopyReceive=1500",
+    "restore": "Restore -> Remove AFD Datagram threshold overrides",
+    "search": "14 net afd fastsenddatagramthreshold mtu 1500 udp datagram",
+    "presets": ["gaming", "network"],
+    "requiresReboot": true
+  },
+  {
+    "id": "15",
+    "category": "NET",
+    "title": "Release 20% QoS Bandwidth Reserve (NonBestEffortLimit = 0)",
+    "target": "Policies\\Microsoft\\Windows\\Psched -> NonBestEffortLimit = 0",
+    "restore": "Restore -> Remove Psched NonBestEffortLimit",
+    "search": "15 net qos psched nonbesteffortlimit bandwidth limit",
+    "presets": ["safe", "gaming", "network"],
+    "requiresReboot": false
+  },
+  {
+    "id": "16",
+    "category": "STORAGE",
+    "title": "Disable NTFS 8.3 Short Name Generation (disable8dot3 = 1)",
+    "target": "fsutil.exe behavior set disable8dot3 1",
+    "restore": "Restore -> fsutil behavior set disable8dot3 2 (Per-Volume)",
+    "search": "16 storage ntfs 8.3 disable8dot3 fsutil filesystem",
+    "presets": ["safe", "gaming", "storage"],
+    "requiresReboot": true
+  },
+  {
+    "id": "17",
+    "category": "STORAGE",
+    "title": "Increase NTFS MFT & Paged Pool Cache (memoryusage = 2)",
+    "target": "fsutil.exe behavior set memoryusage 2",
+    "restore": "Restore -> fsutil behavior set memoryusage 1 (Default)",
+    "search": "17 storage ntfs memoryusage mft paged pool cache fsutil",
+    "presets": ["gaming", "storage"],
+    "requiresReboot": true
+  },
+  {
+    "id": "18",
+    "category": "STORAGE",
+    "title": "Disable SysMain & App Prefetcher for NVMe/SSD (Prefetch=0)",
+    "target": "SysMain Service Disabled + PrefetchParameters\\EnablePrefetcher = 0",
+    "restore": "Restore -> EnablePrefetcher=3, SysMain Automatic & Running",
+    "search": "18 storage sysmain superfetch prefetcher enableprefetcher ssd nvme",
+    "presets": ["gaming", "audio", "storage"],
+    "requiresReboot": false
+  },
+  {
+    "id": "19",
+    "category": "STORAGE",
+    "title": "Disable Fast Startup Hybrid Boot (Clean Cold Boots)",
+    "target": "Session Manager\\Power -> HiberbootEnabled = 0 (Reboot)",
+    "restore": "Restore -> HiberbootEnabled = 1 (Fast Startup Enabled)",
+    "search": "19 storage hiberbootenabled fast startup hybrid boot shutdown",
+    "presets": ["gaming", "storage"],
+    "requiresReboot": true
+  },
+  {
+    "id": "20",
+    "category": "STORAGE",
+    "title": "MMCSS SystemResponsiveness = 10% (Low-Jitter Headroom)",
+    "target": "Multimedia\\SystemProfile -> SystemResponsiveness = 10",
+    "restore": "Restore -> SystemResponsiveness = 20 (Windows Default)",
+    "search": "20 storage mmcss systemresponsiveness 10 headroom cpu multimedia",
+    "presets": ["safe", "gaming", "audio", "storage"],
+    "requiresReboot": false
+  },
+  {
+    "id": "21",
+    "category": "STORAGE",
+    "title": "AHCI Link Power Management = Active (HIPM/DIPM Off AC)",
+    "target": "powercfg 0012ee47-... / 0b2d69d7-... = 0 (Active AC)",
+    "restore": "Restore -> AHCI LPM AC = 1 (HIPM, Attributes=1)",
+    "search": "21 storage ahci link power management 0b2d69d7 sata ssd powercfg",
+    "presets": ["gaming", "storage"],
+    "requiresReboot": false
+  },
+  {
+    "id": "22",
+    "category": "STORAGE",
+    "title": "Disable NTFS Auto-Compression Overhead (disablecompression = 1)",
+    "target": "fsutil.exe behavior set disablecompression 1",
+    "restore": "Restore -> fsutil behavior set disablecompression 0 (Enabled)",
+    "search": "22 storage ntfs disablecompression fsutil filesystem io",
+    "presets": ["gaming", "storage"],
+    "requiresReboot": true
+  },
+  {
+    "id": "23",
+    "category": "INPUT",
+    "title": "1:1 Linear Raw Mouse Curve (Flat SmoothMouseX/YCurve)",
+    "target": "Control Panel\\Mouse -> Speed=0 + Linear SmoothMouseX/YCurve",
+    "restore": "Restore -> Default Windows SmoothMouseX/YCurve & Speed=1",
+    "search": "23 input mouse raw curve smoothmousexcurve smoothmouseycurve 1:1 aim",
+    "presets": ["safe", "gaming"],
+    "requiresReboot": false
+  },
+  {
+    "id": "24",
+    "category": "INPUT",
+    "title": "Keyboard Zero Repeat Delay & Max Repeat Rate",
+    "target": "Control Panel\\Keyboard -> KeyboardDelay = 0, KeyboardSpeed = 31",
+    "restore": "Restore -> KeyboardDelay = 1 (Windows Default)",
+    "search": "24 input keyboard delay speed repeat rate 0 31",
+    "presets": ["safe", "gaming"],
+    "requiresReboot": false
+  },
+  {
+    "id": "25",
+    "category": "INPUT",
+    "title": "Power Plan USB Selective Suspend = Disabled (AC)",
+    "target": "powercfg 2a737441-... / 48e6b7a6-... = 0 (Disabled AC)",
+    "restore": "Restore -> Power Plan USB Selective Suspend AC = 1",
+    "search": "25 input usb selective suspend powercfg 48e6b7a6 2a737441",
+    "presets": ["safe", "gaming", "audio"],
+    "requiresReboot": false
+  },
+  {
+    "id": "26",
+    "category": "INPUT",
+    "title": "HD Audio Idle Power Sleep Bypass (Zero DAC Popping)",
+    "target": "Class\\{4d36e96c-...}\\*\\PowerSettings -> IdleTime = 00 00 00 00",
+    "restore": "Restore -> HD Audio IdleTime = 30s (1E 00 00 00)",
+    "search": "26 input hd audio idle power dac crackle pop conservationidletime",
+    "presets": ["audio"],
+    "requiresReboot": false
+  },
+  {
+    "id": "27",
+    "category": "INPUT",
+    "title": "Disable Accessibility Hotkey Traps (Toggle & FilterKeys)",
+    "target": "Accessibility\\ToggleKeys & Keyboard Response -> Flags = 58 / 122",
+    "restore": "Restore -> Accessibility ToggleKeys=62, Keyboard Response=126",
+    "search": "27 input accessibility togglekeys filterkeys hotkeys gaming",
+    "presets": ["safe", "gaming"],
+    "requiresReboot": false
+  },
+  {
+    "id": "28",
+    "category": "GPU",
+    "title": "Disable Aero Peek & DWM Thumbnail Cache",
+    "target": "HKCU\\Software\\Microsoft\\Windows\\DWM -> AeroPeek=0, Thumbnails=0",
+    "restore": "Restore -> EnableAeroPeek=1, Remove AlwaysHibernateThumbnails",
+    "search": "28 gpu dwm aero peek thumbnails desktop composition",
+    "presets": ["safe", "gaming"],
+    "requiresReboot": false
+  },
+  {
+    "id": "29",
+    "category": "GPU",
+    "title": "PCI Express ASPM Link State Power Management = Off (AC)",
+    "target": "powercfg 501a4bdf-... / ee12f906-... = 0 (Off AC)",
+    "restore": "Restore -> PCIe ASPM AC = 1 (Moderate Power Savings)",
+    "search": "29 gpu pcie aspm link state power management 501a4bdf ee12f906",
+    "presets": ["gaming", "audio"],
+    "laptopCaution": "Disabling PCIe ASPM on AC keeps GPU/NVMe links active and slightly warmer.",
+    "requiresReboot": false
+  },
+  {
+    "id": "30",
+    "category": "GPU",
+    "title": "Multimedia Audio Class High-Priority Scheduling (Tasks\\Audio)",
+    "target": "Multimedia\\SystemProfile\\Tasks\\Audio -> Pri=6, GPU=8, High/High",
+    "restore": "Restore -> Tasks\\Audio Priority=2, Medium, Normal",
+    "search": "30 gpu audio mmcss tasks audio priority high sfio",
+    "presets": ["safe", "audio"],
+    "requiresReboot": false
+  },
+  {
+    "id": "31",
+    "category": "GPU",
+    "title": "Pro Audio Low-Latency Scheduling Profile (Tasks\\Pro Audio)",
+    "target": "Multimedia\\SystemProfile\\Tasks\\Pro Audio -> Pri=8, GPU=8, High/High",
+    "restore": "Restore -> Tasks\\Pro Audio Priority=1, Medium, Normal",
+    "search": "31 gpu pro audio mmcss daw voip low latency scheduling",
+    "presets": ["audio"],
+    "requiresReboot": false
+  },
+  {
+    "id": "32",
+    "category": "GPU",
+    "title": "Win11 DirectX Windowed Optimizations & VRR Enable",
+    "target": "DirectX\\UserGpuPreferences -> SwapEffectUpgrade=1;VRROptimize=1",
+    "restore": "Restore -> SwapEffectUpgradeEnable=0, VRROptimizeEnable=0",
+    "search": "32 gpu directx windowed optimizations vrr swapeffectupgradeenable",
+    "presets": ["safe", "gaming"],
+    "requiresWin11": true,
+    "requiresReboot": false
+  }
+]
