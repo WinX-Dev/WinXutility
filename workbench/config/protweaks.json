@@ -1,0 +1,268 @@
+[
+  {
+    "id": "01",
+    "category": "CPU",
+    "title": "GlobalTimerResolutionRequests = 1",
+    "target": "HKLM\\...\\Session Manager\\kernel -> GlobalTimerResolutionRequests = 1",
+    "restore": "Restore -> Remove GlobalTimerResolutionRequests",
+    "search": "01 timer resolution globaltimerresolutionrequests kernel 0.5ms 1ms",
+    "presets": ["auto", "pc-safe", "pc-max", "laptop-safe", "laptop-max"],
+    "requiresReboot": true
+  },
+  {
+    "id": "02",
+    "category": "CPU",
+    "title": "CPU Foreground Quantum (Win32PrioritySeparation)",
+    "target": "HKLM\\...\\PriorityControl -> Win32PrioritySeparation",
+    "restore": "Restore -> Win32PrioritySeparation = 0x2 (Windows Default)",
+    "search": "02 cpu foreground quantum win32priorityseparation 0x26 0x2a 0x28",
+    "presets": ["auto", "pc-safe", "pc-max", "laptop-safe", "laptop-max"],
+    "requiresReboot": false
+  },
+  {
+    "id": "03",
+    "category": "CPU",
+    "title": "Disable CPU Power Throttling",
+    "target": "HKLM\\...\\Power\\PowerThrottling -> PowerThrottlingOff = 1",
+    "restore": "Restore -> Remove PowerThrottlingOff",
+    "search": "03 power throttling ecoqos powerthrottlingoff",
+    "presets": ["auto", "pc-safe", "pc-max", "laptop-max"],
+    "laptopCaution": "Increases idle/background package power slightly on battery.",
+    "requiresReboot": false
+  },
+  {
+    "id": "04",
+    "category": "CPU",
+    "title": "Disable CPU Core Parking (100% AC)",
+    "target": "powercfg 54533251-... / 0cc5b647-c1df-4637-891a-dec35c318583 = 100%",
+    "restore": "Restore -> AC Min Cores = 10% (Attributes=1)",
+    "search": "04 cpu core parking 0cc5b647 attributes powercfg",
+    "presets": ["auto", "pc-max", "laptop-max"],
+    "laptopCaution": "Keeps all cores active on AC; raises CPU idle temperatures.",
+    "requiresReboot": false
+  },
+  {
+    "id": "05",
+    "category": "CPU",
+    "title": "Hybrid CPU Thread Scheduling (P-Cores)",
+    "target": "powercfg 54533251-... / 93b8b6dc-0698-4d1c-9ee4-0644e900c85d = 2",
+    "restore": "Restore -> Hetero Policy AC = 5 (Automatic, Attributes=1)",
+    "search": "05 hybrid cpu thread scheduling p-cores hetero 93b8b6dc",
+    "presets": ["auto", "pc-max", "laptop-max"],
+    "requiresHybridCpu": true,
+    "requiresReboot": false
+  },
+  {
+    "id": "06",
+    "category": "CPU",
+    "title": "Processor Idle Demote / Promote (100% AC)",
+    "target": "powercfg 4b92d758-... & 7b224883-... = 100% (C-State Bypass)",
+    "restore": "Restore -> Idle Demote=40% / Promote=60%",
+    "search": "06 idle demote promote c-state micro stutter 4b92d758 7b224883",
+    "presets": ["auto", "pc-max", "laptop-max"],
+    "laptopCaution": "Bypasses deep CPU C-states on AC; may increase fan noise on thin laptops.",
+    "requiresReboot": false
+  },
+  {
+    "id": "07",
+    "category": "CPU",
+    "title": "Disable S0 Modern Standby",
+    "target": "HKLM\\...\\Control\\Power -> PlatformAoAcOverride = 0",
+    "restore": "Restore -> Remove PlatformAoAcOverride",
+    "search": "07 s0 modern standby platformaoacoverride",
+    "presets": ["pc-max"],
+    "laptopCaution": "Modern Standby firmware on some laptops may not support legacy S3 sleep.",
+    "requiresReboot": true
+  },
+  {
+    "id": "08",
+    "category": "CPU",
+    "title": "Disable VBS & HVCI Memory Integrity",
+    "target": "DeviceGuard EnableVBS=0, HVCI=0 + bcdedit hypervisorlaunchtype off",
+    "restore": "Restore -> Enable VBS/HVCI=1 + bcdedit hypervisorlaunchtype auto",
+    "search": "08 vbs hvci memory integrity deviceguard bcdedit hypervisorlaunchtype",
+    "presets": ["pc-max", "laptop-max"],
+    "requiresReboot": true
+  },
+  {
+    "id": "09",
+    "category": "GPU",
+    "title": "Disable Multiplane Overlay (MPO)",
+    "target": "HKLM\\SOFTWARE\\Microsoft\\Windows\\Dwm -> OverlayTestMode = 5",
+    "restore": "Restore -> Remove Dwm OverlayTestMode",
+    "search": "09 mpo multiplane overlay overlaytestmode dwm vrr flicker",
+    "presets": ["auto", "pc-safe", "pc-max", "laptop-safe", "laptop-max"],
+    "requiresReboot": true
+  },
+  {
+    "id": "10",
+    "category": "GPU",
+    "title": "Hardware-Accelerated GPU Scheduling (HwSchMode)",
+    "target": "HKLM\\...\\Control\\GraphicsDrivers -> HwSchMode = 1 or 2",
+    "restore": "Restore -> HwSchMode = 2 (Windows Default)",
+    "search": "10 hags hardware accelerated gpu scheduling hwschmode graphicsdrivers vram",
+    "presets": ["auto", "pc-safe", "pc-max", "laptop-safe", "laptop-max"],
+    "requiresReboot": true
+  },
+  {
+    "id": "11",
+    "category": "GPU",
+    "title": "TDR GPU Timeout Protection (10s)",
+    "target": "HKLM\\...\\Control\\GraphicsDrivers -> TdrDelay=10, TdrDdiDelay=10",
+    "restore": "Restore -> Remove TdrDelay / TdrDdiDelay",
+    "search": "11 tdr timeout delay tdrdelay tdrddidelay shader",
+    "presets": ["auto", "pc-safe", "pc-max", "laptop-safe", "laptop-max"],
+    "requiresReboot": true
+  },
+  {
+    "id": "12",
+    "category": "GPU",
+    "title": "MMCSS Games Profile Tuning",
+    "target": "Multimedia\\SystemProfile\\Tasks\\Games -> GPU Pri=8, Pri=6, High/High",
+    "restore": "Restore -> Priority=2, Medium, Normal",
+    "search": "12 mmcss games profile priority sfio scheduling category",
+    "presets": ["auto", "pc-safe", "pc-max", "laptop-safe", "laptop-max"],
+    "requiresReboot": false
+  },
+  {
+    "id": "13",
+    "category": "GPU",
+    "title": "Disable Fullscreen Optimizations Globally",
+    "target": "HKCU\\System\\GameConfigStore -> GameDVR_FSEBehaviorMode = 2",
+    "restore": "Restore -> GameConfigStore FSE = 0 / 0 / 0",
+    "search": "13 fullscreen optimizations fse gamedvr_fsebehaviormode dxgihonor",
+    "presets": ["auto", "pc-safe", "pc-max", "laptop-max"],
+    "requiresReboot": false
+  },
+  {
+    "id": "14",
+    "category": "GPU",
+    "title": "Disable GameDVR & Background Capture",
+    "target": "Policies\\Windows\\GameDVR AllowGameDVR=0 + AppCaptureEnabled=0",
+    "restore": "Restore -> Remove AllowGameDVR + AppCaptureEnabled=1",
+    "search": "14 gamedvr capture allowgamedvr appcaptureenabled",
+    "presets": ["auto", "pc-safe", "pc-max", "laptop-safe", "laptop-max"],
+    "requiresReboot": false
+  },
+  {
+    "id": "15",
+    "category": "GPU",
+    "title": "Disable Game Bar & Auto Game Mode",
+    "target": "HKCU\\Software\\Microsoft\\GameBar -> AutoGameModeEnabled=0",
+    "restore": "Restore -> GameBar Enabled = 1 / 1 / 1",
+    "search": "15 game bar presence writer auto game mode nexus",
+    "presets": ["auto", "pc-safe", "pc-max", "laptop-safe", "laptop-max"],
+    "requiresReboot": false
+  },
+  {
+    "id": "16",
+    "category": "PCI",
+    "title": "Per-Device PCI MSI Mode, Priority & Core Affinity",
+    "target": "Enum\\PCI\\* -> MSISupported, DevicePriority, DevicePolicy=4, AssignmentSetOverride",
+    "restore": "Restore -> PCI Priority=2, Affinity=<AUTO>",
+    "search": "16 pci msi mode interrupt priority affinity gpu xhci nic assignmentsetoverride",
+    "presets": ["auto", "pc-safe", "pc-max", "laptop-max"],
+    "requiresReboot": true
+  },
+  {
+    "id": "17",
+    "category": "MEM",
+    "title": "Disable Memory Compression & Page Combining",
+    "target": "Disable-MMAgent -MemoryCompression -PageCombining",
+    "restore": "Restore -> Enable-MMAgent -MemoryCompression -PageCombining",
+    "search": "17 memory compression page combining mmagent disable-mmagent",
+    "presets": ["auto", "pc-safe", "pc-max", "laptop-max"],
+    "requiresReboot": true
+  },
+  {
+    "id": "18",
+    "category": "MEM",
+    "title": "Disable Paging Executive",
+    "target": "HKLM\\...\\Memory Management -> DisablePagingExecutive = 1",
+    "restore": "Restore -> DisablePagingExecutive = 0",
+    "search": "18 paging executive disablepagingexecutive kernel ram",
+    "presets": ["auto", "pc-safe", "pc-max", "laptop-safe", "laptop-max"],
+    "requiresReboot": true
+  },
+  {
+    "id": "19",
+    "category": "MEM",
+    "title": "Large System Cache = 0 (Gaming/App Allocation)",
+    "target": "HKLM\\...\\Memory Management -> LargeSystemCache = 0",
+    "restore": "Restore -> Remove LargeSystemCache",
+    "search": "19 large system cache largesystemcache memory management",
+    "presets": ["auto", "pc-safe", "pc-max", "laptop-safe", "laptop-max"],
+    "requiresReboot": true
+  },
+  {
+    "id": "20",
+    "category": "MEM",
+    "title": "Primary NVMe Idle Timeout = 0 ms",
+    "target": "powercfg 0012ee47-... / d639518a-e56d-4345-8af2-b9f32fb26109 = 0 ms",
+    "restore": "Restore -> NVMe Idle Timeout AC = 100 ms (Attributes=1)",
+    "search": "20 nvme idle timeout apst d639518a storage",
+    "presets": ["auto", "pc-max", "laptop-max"],
+    "laptopCaution": "Keeps NVMe out of deep APST power saving on AC; increases SSD temperatures.",
+    "requiresReboot": false
+  },
+  {
+    "id": "21",
+    "category": "MEM",
+    "title": "Disable NVMe NOPPME (APST Bypass)",
+    "target": "powercfg 0012ee47-... / fc7372b6-ab2d-43ee-8797-15e9841f2cca = 0",
+    "restore": "Restore -> NVMe NOPPME AC = 1 (Enabled, Attributes=1)",
+    "search": "21 nvme noppme apst fc7372b6 storage",
+    "presets": ["auto", "pc-max", "laptop-max"],
+    "requiresReboot": false
+  },
+  {
+    "id": "22",
+    "category": "MEM",
+    "title": "Disable NTFS Last Access Timestamp",
+    "target": "fsutil.exe behavior set disablelastaccess 1",
+    "restore": "Restore -> fsutil disablelastaccess = 2 (System Managed)",
+    "search": "22 ntfs last access timestamp fsutil disablelastaccess",
+    "presets": ["auto", "pc-safe", "pc-max", "laptop-safe", "laptop-max"],
+    "requiresReboot": true
+  },
+  {
+    "id": "23",
+    "category": "NET",
+    "title": "USB Root Hub & HID Selective Suspend Bypass",
+    "target": "Enum\\USB\\*\\Device Parameters -> EPM=0, SelectiveSuspendEnabled=0",
+    "restore": "Restore -> USB/HID EPM=1, SelectiveSuspendEnabled=1",
+    "search": "23 usb root hub hid mouse keyboard selective suspend epm",
+    "presets": ["auto", "pc-safe", "pc-max", "laptop-safe", "laptop-max"],
+    "requiresReboot": false
+  },
+  {
+    "id": "24",
+    "category": "NET",
+    "title": "Disable Network Throttling Index",
+    "target": "Multimedia\\SystemProfile -> NetworkThrottlingIndex = 0xffffffff",
+    "restore": "Restore -> NetworkThrottlingIndex = 10 (0xA)",
+    "search": "24 network throttling index 0xffffffff multimedia",
+    "presets": ["auto", "pc-safe", "pc-max", "laptop-safe", "laptop-max"],
+    "requiresReboot": false
+  },
+  {
+    "id": "25",
+    "category": "NET",
+    "title": "NIC Power Saving & EEE Bypass",
+    "target": "Class\\{4d36e972-...} -> *EEE=0, PowerSavingMode=0, EnablePME=0",
+    "restore": "Restore -> NIC *EEE=1, PowerSavingMode=1, EnablePME=1",
+    "search": "25 nic power saving eee energy efficient ethernet enablepme",
+    "presets": ["auto", "pc-safe", "pc-max", "laptop-safe", "laptop-max"],
+    "requiresReboot": false
+  },
+  {
+    "id": "26",
+    "category": "IFEO",
+    "title": "Per-Game IFEO Priority Injector",
+    "target": "Image File Execution Options\\<Exe>\\PerfOptions (Cpu=3|6, Io=3, Page=5)",
+    "restore": "Restore -> Remove IFEO PerfOptions key(s)",
+    "search": "26 ifeo game priority injector perfoptions cpupriorityclass iopriority",
+    "presets": ["pc-safe", "pc-max", "laptop-safe", "laptop-max"],
+    "requiresReboot": false
+  }
+]
