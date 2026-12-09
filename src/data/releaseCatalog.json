@@ -1,0 +1,1802 @@
+{
+  "version": "3.2",
+  "builtAt": "2026-12-09T19:43:47.745Z",
+  "functionCount": 74,
+  "tweakCount": 62,
+  "proTweakCount": 26,
+  "enthusiastCount": 32,
+  "cleanerModuleCount": 16,
+  "totalModuleCount": 136,
+  "dnsProviderCount": 8,
+  "presets": {
+    "Standard": 9,
+    "Minimal": 4,
+    "Advanced": 15
+  },
+  "proTweakPresets": [
+    {
+      "id": "auto",
+      "label": "Auto Hardware Scan",
+      "summary": "Adaptive profile matching PC/Laptop form factor, P+E CPU cores, VRAM, and RAM."
+    },
+    {
+      "id": "pc-safe",
+      "label": "Desktop Balanced",
+      "summary": "18 stable desktop tweaks without breaking core OS features."
+    },
+    {
+      "id": "pc-max",
+      "label": "Desktop Max Performance",
+      "summary": "25 low-latency tweaks tuned for competitive desktop gaming."
+    },
+    {
+      "id": "laptop-safe",
+      "label": "Laptop Battery Safe",
+      "summary": "14 power-aware and thermally safe laptop optimizations."
+    },
+    {
+      "id": "laptop-max",
+      "label": "Laptop Plugged-In Max",
+      "summary": "20 full-performance tweaks tuned for plugged-in AC laptops."
+    }
+  ],
+  "enthusiastPresets": [
+    {
+      "id": "auto",
+      "label": "Auto Hadware Scan",
+      "summary": "Adaptive hardware profile detecting desktop/laptop/battery, NVMe/SSD vs HDD, active NIC capabilities, HD Audio power paths & Win11."
+    },
+    {
+      "id": "safe",
+      "label": "Safe Essential",
+      "summary": "17 daily-driver tweaks with zero boot or hardware risks."
+    },
+    {
+      "id": "gaming",
+      "label": "Competitive Gaming",
+      "summary": "28 low-latency kernel, TCP/IP, storage & DirectX optimizations."
+    },
+    {
+      "id": "audio",
+      "label": "Audio / Studio",
+      "summary": "11 jitter-free MMCSS Audio/Pro Audio & DAC idle sleep fixes."
+    },
+    {
+      "id": "network",
+      "label": "Network & TCP Stack",
+      "summary": "8 per-NIC Nagle, RSC, Flow Control, QoS & AFD optimizations."
+    },
+    {
+      "id": "storage",
+      "label": "Storage & Kernel",
+      "summary": "12 NTFS fsutil, SysMain, AHCI LPM & cold-boot optimizations."
+    }
+  ],
+  "cleanerPresets": [
+    {
+      "id": "safe-daily",
+      "label": "Safe Daily",
+      "count": 11,
+      "summary": "Clears temp files, browser caches (login-safe), GPU shaders, and Recycle Bin."
+    },
+    {
+      "id": "deep-system",
+      "label": "Deep System",
+      "count": 15,
+      "summary": "Full cleanup including Windows Update cache, Delivery Optimization, DISM, and SSD ReTrim."
+    },
+    {
+      "id": "gaming-fps",
+      "label": "Gaming & GPU",
+      "count": 10,
+      "summary": "Refreshes DirectX/NVIDIA/AMD shaders and clears game launcher & temp caches."
+    },
+    {
+      "id": "privacy",
+      "label": "Privacy",
+      "count": 1,
+      "summary": "Clears Recent Files traces, DNS, and Clipboard caches without editing the registry."
+    }
+  ],
+  "restoreCapabilities": [
+    {
+      "id": "restore-scan-legacy",
+      "area": "Tweaks Detection",
+      "title": "Scan 62 Tweaks, Live Toggles & Static DNS",
+      "behavior": "Accurately flags ACTIVE vs PARTIAL (X/Y checks) status and marks permanent operations as ONE-WAY so users see why automatic undo is disabled."
+    },
+    {
+      "id": "restore-scan-pro",
+      "area": "ProTweaks Detection",
+      "title": "Real-Time Audit of 26 Kernel, GPU, PCI MSI, USB/NIC & IFEO Tweaks",
+      "behavior": "Displays live detected details for active tweaks (e.g., Win32PrioritySeparation values, PCI device counts, or IFEO executables) and restores asynchronously via RunspacePool."
+    },
+    {
+      "id": "restore-scan-enthusiast",
+      "area": "Enthusiast Detection",
+      "title": "Real-Time Audit of 32 Kernel, TCP/IP, NTFS, Input & MMCSS Tweaks",
+      "behavior": "Audits BCD flags, per-NIC adapter settings, fsutil filesystem flags, HD Audio idle timeout & MMCSS Audio profiles with 100% selective one-click revert."
+    },
+    {
+      "id": "restore-manual-checkpoint",
+      "area": "Windows Restore Point (Manual)",
+      "title": "Manual Restore Point Creation in Restore Tab",
+      "behavior": "Manual Windows Restore Point creation and tweak recovery are 100% centralized inside the Restore tab."
+    },
+    {
+      "id": "restore-reg-snapshot",
+      "area": "Registry Snapshots (.reg)",
+      "title": "Desktop Hive Export & .reg / Revert_To_Default.ps1 Import",
+      "behavior": "Exports .reg hive backups and Revert_To_Default.ps1 to the Desktop with direct import support inside the Restore tab."
+    },
+    {
+      "id": "restore-tx-rollback",
+      "area": "Pre-Apply Transaction Rollback",
+      "title": "Automatic Per-Apply State Snapshots & 1-Click Session Rollback",
+      "behavior": "Captures exact prior registry values and service startup types into WinXutility\\backups\\tx-*.json before every apply batch and restores any saved session in 1 click."
+    }
+  ],
+  "artifacts": [
+    {
+      "id": "bundle",
+      "filename": "WinX-Utility-Bundle.zip",
+      "url": "/downloads/WinX-Utility-Bundle.zip",
+      "kind": "Portable 5-in-1 ZIP Bundle (.zip)",
+      "summary": "Keeps WinX-Launcher.cmd outside alongside WinXutility/ (WinXengine/{WinX-Utility.ps1, SaveUi/}, WinXicon/WinX.ico, logs/) and locally compiles WinX Launcher.exe with embedded WinX.ico.",
+      "bytes": 297621,
+      "sha256": "531a5a537aee7228175f473e64f97072de23608203b9978f8735ca24c003ae27",
+      "primary": true
+    },
+    {
+      "id": "ps1",
+      "filename": "WinX-Utility.ps1",
+      "url": "/downloads/WinX-Utility.ps1",
+      "kind": "Single-File Script (.ps1)",
+      "summary": "Compiled PowerShell 5.1 script (UTF-8 BOM) with 5 workspaces in 1 WPF UI: Tweaks (62), ProTweaks (26), Enthusiast (32), Cleaner (16), and Restore Hub.",
+      "bytes": 1448312,
+      "sha256": "064e3eef758e7dfc5e02571ecf58f6ab97ae7f6aa224e43bdb8e0c07e89dac35",
+      "primary": false
+    },
+    {
+      "id": "run",
+      "filename": "run.ps1",
+      "url": "/run.ps1",
+      "kind": "One-Line Bootstrapper (.ps1)",
+      "summary": "Zero-extract PowerShell bootstrapper for `irm https://WinX.com/win | iex`: verifies SHA-256, clears MOTW, supports PS 5.1 & PS 7 handoff, UAC, and headless presets.",
+      "bytes": 8284,
+      "sha256": "ff3be755b918e22d5dc666214b58e5e2c8714b8e12329119985f071108ce96bd",
+      "primary": false
+    },
+    {
+      "id": "cmd",
+      "filename": "WinX-Launcher.cmd",
+      "url": "/downloads/WinX-Launcher.cmd",
+      "kind": "Offline Admin Launcher (.cmd)",
+      "summary": "Clears MOTW download blocks, prepares WinXutility\\WinXengine\\SaveUi\\, WinXicon\\ & logs\\, locally compiles WinX Launcher.exe via .NET csc.exe with embedded WinX.ico, and elevates via UAC (-ExecutionPolicy Bypass).",
+      "bytes": 13781,
+      "sha256": "fbbe999bde8be4fe025f3a95caaf06798ab459babd2f53101aa617e70d7ea4cd",
+      "primary": false
+    },
+    {
+      "id": "ico",
+      "filename": "WinX.ico",
+      "url": "/downloads/WinX.ico",
+      "kind": "Multi-Resolution Icon (.ico)",
+      "summary": "6-resolution Windows icon (16–64px 32-bit DIB + 256px PNG) stored in WinXutility\\WinXicon\\WinX.ico and embedded into WinX Launcher.exe.",
+      "bytes": 47103,
+      "sha256": "130f2a4ec389431969ee3b25932b8f1f308641b5871063c6c322458409bf5139",
+      "primary": false
+    },
+    {
+      "id": "compiler",
+      "filename": "Compile.ps1",
+      "url": "/downloads/Compile.ps1",
+      "kind": "Source Compiler (.ps1)",
+      "summary": "Modular build script that validates JSON/XAML and recompiles WinX-Utility.ps1 locally into WinXutility\\WinXengine\\.",
+      "bytes": 7823,
+      "sha256": "06c956fddbdf5b726caef87649babf73b55f05f8118a85098bbe095815edb9ae",
+      "primary": false
+    }
+  ],
+  "defaultPublicUrl": "https://WinX.com",
+  "launcherScript": "@echo off\r\nsetlocal\r\nset \"WINX_DIR=%~dp0\"\r\nif \"%WINX_DIR:~-1%\"==\"\\\" set \"WINX_DIR=%WINX_DIR:~0,-1%\"\r\nset \"WINX_SELF_CMD=%~f0\"\r\nset \"WINX_APP_DIR=%WINX_DIR%\\WinXutility\"\r\nset \"WINX_ENGINE_DIR=%WINX_APP_DIR%\\WinXengine\"\r\nset \"WINX_ICON_DIR=%WINX_APP_DIR%\\WinXicon\"\r\nset \"WINX_PS_EXE=%SystemRoot%\\System32\\WindowsPowerShell\\v1.0\\powershell.exe\"\r\nif not exist \"%WINX_PS_EXE%\" set \"WINX_PS_EXE=powershell.exe\"\r\nset \"WINX_PS1=%WINX_ENGINE_DIR%\\WinX-Utility.ps1\"\r\nif not exist \"%WINX_PS1%\" set \"WINX_PS1=%WINX_APP_DIR%\\WinX-Utility.ps1\"\r\nif not exist \"%WINX_PS1%\" set \"WINX_PS1=%WINX_DIR%\\WinX-Utility.ps1\"\r\n\r\nif not exist \"%WINX_PS1%\" (\r\n    set \"WINX_BOOT_SCRIPT=Add-Type -AssemblyName PresentationFramework; [System.Windows.MessageBox]::Show('WinX-Utility.ps1 was not found inside WinXutility\\WinXengine\\ or next to WinX-Launcher.cmd.', 'WinX Utility', 'OK', 'Error') | Out-Null\"\r\n    goto :run_hidden\r\n)\r\n\r\nset \"WINX_CS_SRC=using System;using System.ComponentModel;using System.Diagnostics;using System.IO;using System.Runtime.InteropServices;using System.Security.Principal;internal static class WinXLauncher{[DllImport(__Q__user32.dll__Q__,CharSet=CharSet.Unicode)]private static extern int MessageBox(IntPtr h,string t,string c,uint u);private static string Resolve(string b){string[] r=new string[]{Path.Combine(b,__Q__WinXutility\\\\WinXengine\\\\WinX-Utility.ps1__Q__),Path.Combine(b,__Q__WinXutility\\\\WinX-Utility.ps1__Q__),Path.Combine(b,__Q__WinXengine\\\\WinX-Utility.ps1__Q__),Path.Combine(b,__Q__WinX-Utility.ps1__Q__)};for(int i=0;i<r.Length;i++){if(File.Exists(r[i]))return Path.GetFullPath(r[i]);}string fb=@__Q____FB____Q__;if(!string.IsNullOrEmpty(fb)&&File.Exists(fb))return Path.GetFullPath(fb);return null;}[STAThread]private static void Main(){string b=AppDomain.CurrentDomain.BaseDirectory;string s=Resolve(b);if(string.IsNullOrEmpty(s)){MessageBox(IntPtr.Zero,__Q__WinX-Utility.ps1 was not found inside WinXutility\\\\WinXengine\\\\ or beside WinX Launcher.exe.__Q__,__Q__WinX Utility__Q__,0x10);return;}string wd=Environment.GetEnvironmentVariable(__Q__SystemRoot__Q__);if(string.IsNullOrEmpty(wd))wd=Environment.GetFolderPath(Environment.SpecialFolder.Windows);string sysPs=Path.Combine(wd,__Q__System32\\\\WindowsPowerShell\\\\v1.0\\\\powershell.exe__Q__);string ps=File.Exists(sysPs)?sysPs:__Q__powershell.exe__Q__;string sysCh=Path.Combine(wd,__Q__System32\\\\conhost.exe__Q__);bool hasCh=File.Exists(sysCh);string eng=Path.GetDirectoryName(s);bool adm=new WindowsPrincipal(WindowsIdentity.GetCurrent()).IsInRole(WindowsBuiltInRole.Administrator);ProcessStartInfo psi=new ProcessStartInfo();psi.FileName=hasCh?sysCh:ps;string psArgs=__Q__-NoProfile -STA -ExecutionPolicy Bypass -File \\__Q____Q__+s+__Q__\\__Q__ -NoShortcut__Q__;psi.Arguments=hasCh?(__Q__\\__Q____Q__+ps+__Q__\\__Q__ __Q__+psArgs):psArgs;psi.WorkingDirectory=string.IsNullOrEmpty(eng)?b:eng;psi.WindowStyle=ProcessWindowStyle.Normal;psi.UseShellExecute=true;if(!adm)psi.Verb=__Q__runas__Q__;try{Process.Start(psi);}catch(Win32Exception ex){if(ex.NativeErrorCode!=1223)MessageBox(IntPtr.Zero,ex.Message,__Q__WinX Utility__Q__,0x10);}catch(Exception ex){MessageBox(IntPtr.Zero,ex.Message,__Q__WinX Utility__Q__,0x10);}}}\"\r\nset \"WINX_BOOT_PRE=$rawDir=$env:WINX_DIR; if($rawDir -match '^[A-Za-z]:$'){ $rawDir+='\\' }; $d=[IO.Path]::GetFullPath($rawDir); $p=[IO.Path]::GetFullPath($env:WINX_PS1); $app=[IO.Path]::GetFullPath($env:WINX_APP_DIR); $eng=[IO.Path]::GetFullPath((Split-Path -Parent $p)); $iconDir=[IO.Path]::GetFullPath($env:WINX_ICON_DIR); $saveUi=Join-Path $eng 'SaveUi'; $l=Join-Path $app 'logs'; foreach($fd in @($app,$eng,$saveUi,$iconDir,$l)){ if(-not (Test-Path -LiteralPath $fd)){ New-Item -Path $fd -ItemType Directory -Force -ErrorAction SilentlyContinue | Out-Null } }; $psExe=Join-Path $env:SystemRoot 'System32\\WindowsPowerShell\\v1.0\\powershell.exe'; if(-not (Test-Path -LiteralPath $psExe -PathType Leaf)){ $psExe='powershell.exe' }; $chExe=Join-Path $env:SystemRoot 'System32\\conhost.exe'; $hasCh=Test-Path -LiteralPath $chExe -PathType Leaf; try { foreach($ud in @($d,$app,$eng,$iconDir)){ if(Test-Path -LiteralPath $ud){ Get-ChildItem -LiteralPath $ud -File -ErrorAction SilentlyContinue | Unblock-File -ErrorAction SilentlyContinue } } } catch {}; $icoTarget=Join-Path $iconDir 'WinX.ico'; $icoRoot=Join-Path $d 'WinX.ico'; if((-not (Test-Path -LiteralPath $icoTarget -PathType Leaf)) -and (Test-Path -LiteralPath $icoRoot -PathType Leaf)){ Copy-Item -LiteralPath $icoRoot -Destination $icoTarget -Force -ErrorAction SilentlyContinue }; if(-not (Test-Path -LiteralPath $icoTarget -PathType Leaf)){ try { $psHead=[IO.File]::ReadAllText($p,[Text.Encoding]::UTF8); if($psHead -match '\\$sync\\.IconBase64\\s*=\\s*''([A-Za-z0-9+/=]{32,})'''){ [IO.File]::WriteAllBytes($icoTarget,[Convert]::FromBase64String($Matches[1])) } } catch {} }; $ico=@($icoTarget,(Join-Path $app 'WinX.ico'),$icoRoot) | Where-Object { Test-Path -LiteralPath $_ -PathType Leaf } | ForEach-Object { [IO.Path]::GetFullPath($_) } | Select-Object -First 1; function New-WinXDibIco([string]$src,[string]$dst){ try { $raw=[IO.File]::ReadAllBytes($src); if($raw.Length -lt 22 -or [BitConverter]::ToUInt16($raw,2) -ne 1){ return $false }; $n=[BitConverter]::ToUInt16($raw,4); $kept=@(); for($i=0;$i -lt $n;$i++){ $eo=6+$i*16; if($eo+16 -gt $raw.Length){ break }; $sz=[BitConverter]::ToUInt32($raw,$eo+8); $do=[BitConverter]::ToUInt32($raw,$eo+12); if($do+$sz -gt $raw.Length -or $sz -lt 8){ continue }; if($raw[$do] -eq 0x89 -and $raw[$do+1] -eq 0x50){ continue }; $kept+=,@($raw[$eo..($eo+15)],$raw[$do..($do+$sz-1)]) }; if($kept.Count -eq 0){ return $false }; $ms=New-Object IO.MemoryStream; $bw=New-Object IO.BinaryWriter($ms); $bw.Write([uint16]0); $bw.Write([uint16]1); $bw.Write([uint16]$kept.Count); $cur=6+16*$kept.Count; foreach($k in $kept){ $ent=[byte[]]$k[0]; [BitConverter]::GetBytes([uint32]$cur).CopyTo($ent,12); $bw.Write($ent); $cur+=$k[1].Length }; foreach($k in $kept){ $bw.Write([byte[]]$k[1]) }; $bw.Flush(); [IO.File]::WriteAllBytes($dst,$ms.ToArray()); $bw.Dispose(); $ms.Dispose(); return (Test-Path -LiteralPath $dst -PathType Leaf) } catch { return $false } }\"\r\nset \"WINX_BOOT_SCRIPT=Invoke-Expression $env:WINX_BOOT_PRE; $exeOut=Join-Path $d 'WinX Launcher.exe'; $exeTmp=Join-Path $env:TEMP ('winx-launcher-' + $PID + '.exe'); $dibIco=Join-Path $env:TEMP ('winx-dib-' + $PID + '.ico'); $buildErr=''; $exeBuilt=$false; $sc=Join-Path $d 'WinX Launcher.lnk'; $scSaved=$false; $csRaw=$env:WINX_CS_SRC; if($csRaw){ $q=[string][char]34; $csCode=$csRaw.Replace('__Q__',$q).Replace('__FB__',$p.Replace($q,($q+$q))); $csc=@((Join-Path $env:SystemRoot 'Microsoft.NET\\Framework64\\v4.0.30319\\csc.exe'),(Join-Path $env:SystemRoot 'Microsoft.NET\\Framework\\v4.0.30319\\csc.exe')) | Where-Object { Test-Path -LiteralPath $_ -PathType Leaf } | Select-Object -First 1; $csFile=Join-Path $env:TEMP ('winx-launcher-' + $PID + '.cs'); try { [IO.File]::WriteAllText($csFile,$csCode,(New-Object Text.UTF8Encoding($true))); $icoCandidates=@(); if($ico){ $icoCandidates+=$ico; if(New-WinXDibIco $ico $dibIco){ $icoCandidates+=$dibIco } }; if($icoCandidates.Count -eq 0){ $icoCandidates+='' }; if($csc){ foreach($ic in $icoCandidates){ if(Test-Path -LiteralPath $exeTmp -PathType Leaf){ Remove-Item -LiteralPath $exeTmp -Force -ErrorAction SilentlyContinue }; $ca=@('/nologo','/target:winexe','/optimize+','/r:System.dll'); if($ic){ $ca+=('/win32icon:'+$ic) }; $ca+=('/out:'+$exeTmp); $ca+=$csFile; $out=(& $csc @ca 2>&1 | Out-String); if($LASTEXITCODE -eq 0 -and (Test-Path -LiteralPath $exeTmp -PathType Leaf) -and ((Get-Item -LiteralPath $exeTmp).Length -gt 0)){ Copy-Item -LiteralPath $exeTmp -Destination $exeOut -Force; $exeBuilt=(Test-Path -LiteralPath $exeOut -PathType Leaf); if($exeBuilt){ break } } else { $buildErr+='csc('+$ic+'): '+$out.Trim()+' | ' } } }; if(-not $exeBuilt){ foreach($ic in $icoCandidates){ try { if(Test-Path -LiteralPath $exeTmp -PathType Leaf){ Remove-Item -LiteralPath $exeTmp -Force -ErrorAction SilentlyContinue }; $cp=New-Object System.CodeDom.Compiler.CompilerParameters; $cp.GenerateExecutable=$true; $cp.OutputAssembly=$exeTmp; $cp.ReferencedAssemblies.Add('System.dll') | Out-Null; $cp.CompilerOptions='/target:winexe /optimize+' + $(if($ic){ ' /win32icon:'+$q+$ic+$q } else { '' }); $prov=New-Object Microsoft.CSharp.CSharpCodeProvider; $res=$prov.CompileAssemblyFromSource($cp,$csCode); if(-not $res.Errors.HasErrors -and (Test-Path -LiteralPath $exeTmp -PathType Leaf) -and ((Get-Item -LiteralPath $exeTmp).Length -gt 0)){ Copy-Item -LiteralPath $exeTmp -Destination $exeOut -Force; $exeBuilt=(Test-Path -LiteralPath $exeOut -PathType Leaf); if($exeBuilt){ break } } else { $buildErr+='codedom('+$ic+'): '+($res.Errors | ForEach-Object { $_.ErrorText } | Out-String).Trim()+' | ' } } catch { $buildErr+='codedom-ex: '+$_.Exception.Message+' | ' } } } } catch { $buildErr+='compile-ex: '+$_.Exception.Message } finally { foreach($tf in @($csFile,$exeTmp,$dibIco)){ if(Test-Path -LiteralPath $tf -PathType Leaf){ Remove-Item -LiteralPath $tf -Force -ErrorAction SilentlyContinue } } } }; $psLaunchArgs=('-NoProfile -STA -ExecutionPolicy Bypass -File '+[char]34+$p+[char]34+' -NoShortcut'); $launchFile=if($hasCh){ $chExe } else { $psExe }; $launchArgs=if($hasCh){ ([char]34+$psExe+[char]34+' '+$psLaunchArgs) } else { $psLaunchArgs }; if($exeBuilt){ if(Test-Path -LiteralPath $sc -PathType Leaf){ Remove-Item -LiteralPath $sc -Force -ErrorAction SilentlyContinue } } else { if($buildErr){ try { [IO.File]::AppendAllText((Join-Path $l 'WinX-Launcher.log'),((Get-Date -Format 's')+' EXE build fallback: '+$buildErr+[Environment]::NewLine)) } catch {} }; try { $sh=New-Object -ComObject WScript.Shell; $s=$sh.CreateShortcut($sc); $s.TargetPath=$launchFile; $s.Arguments=$launchArgs; $s.WorkingDirectory=$eng; $s.WindowStyle=1; $s.Description='Launch WinX Utility as Administrator'; if($ico){ $s.IconLocation=($ico + ',0') }; $s.Save(); $b=[IO.File]::ReadAllBytes($sc); if($b.Length -gt 0x15 -and (($b[0x15] -band 0x20) -eq 0)){ $b[0x15]=$b[0x15] -bor 0x20; [IO.File]::WriteAllBytes($sc,$b) }; $scSaved=(Test-Path -LiteralPath $sc -PathType Leaf) } catch {} }; $targetOut=if($exeBuilt){ $exeOut } elseif($scSaved){ $sc } else { $null }; try { $sig='using System;using System.Runtime.InteropServices;public static class WinXShellNotify{[DllImport('+[char]34+'shell32.dll'+[char]34+',CharSet=CharSet.Unicode)]public static extern void SHChangeNotify(int wEventId,uint uFlags,IntPtr dwItem1,IntPtr dwItem2);}'; if(-not ('WinXShellNotify' -as [type])){ Add-Type -TypeDefinition $sig -ErrorAction SilentlyContinue | Out-Null }; if($targetOut -and ('WinXShellNotify' -as [type])){ $pIco=[IntPtr]::Zero; $pOut=[IntPtr]::Zero; try { if($ico){ $pIco=[Runtime.InteropServices.Marshal]::StringToHGlobalUni($ico); [WinXShellNotify]::SHChangeNotify(0x00002000,0x1005,$pIco,[IntPtr]::Zero) }; $pOut=[Runtime.InteropServices.Marshal]::StringToHGlobalUni($targetOut); [WinXShellNotify]::SHChangeNotify(0x00002000,0x1005,$pOut,[IntPtr]::Zero) } finally { if($pIco -ne [IntPtr]::Zero){ [Runtime.InteropServices.Marshal]::FreeHGlobal($pIco) }; if($pOut -ne [IntPtr]::Zero){ [Runtime.InteropServices.Marshal]::FreeHGlobal($pOut) } } } } catch {}; $selfCmd=$env:WINX_SELF_CMD; if($targetOut -and $ico -and (Test-Path -LiteralPath $ico -PathType Leaf) -and -not [string]::IsNullOrWhiteSpace($selfCmd) -and $selfCmd.EndsWith('.cmd',[StringComparison]::OrdinalIgnoreCase)){ for($r=0;$r -lt 15;$r++){ if(-not (Test-Path -LiteralPath $selfCmd -PathType Leaf)){ break }; try { Remove-Item -LiteralPath $selfCmd -Force -ErrorAction Stop; break } catch { Start-Sleep -Milliseconds 60 } } }; if($env:WINX_VBS -and (Test-Path -LiteralPath $env:WINX_VBS -PathType Leaf)){ Remove-Item -LiteralPath $env:WINX_VBS -Force -ErrorAction SilentlyContinue }; try { if($targetOut -and ('WinXShellNotify' -as [type])){ $pOut2=[IntPtr]::Zero; $pDir=[IntPtr]::Zero; try { $pOut2=[Runtime.InteropServices.Marshal]::StringToHGlobalUni($targetOut); $pDir=[Runtime.InteropServices.Marshal]::StringToHGlobalUni($d); [WinXShellNotify]::SHChangeNotify(0x00002000,0x1005,$pOut2,[IntPtr]::Zero); [WinXShellNotify]::SHChangeNotify(0x00001000,0x1005,$pDir,[IntPtr]::Zero); [WinXShellNotify]::SHChangeNotify(0x08000000,0,[IntPtr]::Zero,[IntPtr]::Zero) } finally { if($pOut2 -ne [IntPtr]::Zero){ [Runtime.InteropServices.Marshal]::FreeHGlobal($pOut2) }; if($pDir -ne [IntPtr]::Zero){ [Runtime.InteropServices.Marshal]::FreeHGlobal($pDir) } } } } catch {}; $env:WINX_SKIP_SHORTCUT='1'; $isAdmin=([Security.Principal.WindowsPrincipal][Security.Principal.WindowsIdentity]::GetCurrent()).IsInRole([Security.Principal.WindowsBuiltInRole]::Administrator); try { if($isAdmin){ Start-Process -FilePath $launchFile -ArgumentList $launchArgs -WorkingDirectory $eng } else { Start-Process -FilePath $launchFile -ArgumentList $launchArgs -WorkingDirectory $eng -Verb RunAs } } catch {}\"\r\n\r\n:run_hidden\r\nset WINX_PS_CMD=\"%WINX_PS_EXE%\" -NoLogo -NoProfile -NonInteractive -WindowStyle Hidden -ExecutionPolicy Bypass -Command Invoke-Expression $env:WINX_BOOT_SCRIPT\r\nset \"WINX_VBS=%TEMP%\\winx-launch-%RANDOM%%RANDOM%.vbs\"\r\nif exist \"%SystemRoot%\\System32\\wscript.exe\" (\r\n    > \"%WINX_VBS%\" (\r\n        echo On Error Resume Next\r\n        echo Set sh = CreateObject^(\"WScript.Shell\"^)\r\n        echo Set fso = CreateObject^(\"Scripting.FileSystemObject\"^)\r\n        echo sh.Run sh.ExpandEnvironmentStrings^(\"%%WINX_PS_CMD%%\"^), 0, False\r\n        echo fso.DeleteFile WScript.ScriptFullName, True\r\n    )\r\n    start \"\" \"%SystemRoot%\\System32\\wscript.exe\" //B //NoLogo \"%WINX_VBS%\"\r\n    exit /b 0\r\n)\r\nstart \"\" /min \"%WINX_PS_EXE%\" -NoLogo -NoProfile -NonInteractive -WindowStyle Hidden -ExecutionPolicy Bypass -Command \"Invoke-Expression $env:WINX_BOOT_SCRIPT\"\r\nexit /b 0",
+  "launcherIconBase64": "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AP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8CAgL/FxcX/xwcHP8cHBzbHBwcMQAAAAAAAAAAAAAAACUlJQglJSWhJSUl/yAgIP8CAgL/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AgIC/xkZGf8cHBz/HBwcoRwcHAgAAAAAAAAAACUlJTUlJSXqJSUl/wkJCf8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wcHB/8cHBz/HBwc6hwcHDUAAAAAAAAAACUlJXclJSX+ICAg/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8ZGRn/HBwc/hwcHHcAAAAAJiYmBSYmJqwlJSX/FRUV/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8QEBD/HBwc/xwcHKwcHBwFJiYmDCYmJsQmJib/EBAQ/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8NDQ3/HR0d/x0dHcQcHBwMJiYmDiYmJsomJib/CQkJ/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8HBwf/HR0d/x0dHcodHR0OJiYmDiYmJsomJib/CQkJ/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/xIGAv8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/x0YA/8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/aFkN/3dmEP94bB7/e3Ev/3tzMf8fHQ3/AAAA/wAAAP8AAAD/AAAA/wAAAP8HBwf/HR0d/x0dHcodHR0OJycnDiYmJsomJib/CgoK/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/1EeC/9ZTw3/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/zsqBP+igRL/Dw0C/wAAAP8AAAD/AAAA/wAAAP87Mgf/7cke/+3LH//x3E7/8+BY/9bGUf8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8HBwf/HR0d/x0dHcodHR0OJycnDicnJ8omJib/CgoK/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/CQMB/4gzE//Cqh3/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP+xfxD/3q4a/zw0Cf8AAAD/AAAA/wAAAP+UexL/7ccd/+3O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AP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8UFBT/IyMj/yIiIqwiIiIFAAAAACwsLHcsLCz+JiYm/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8fHx//IyMj/iMjI3cAAAAAAAAAACwsLDUsLCzqLCws/wsLC/8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wkJCf8jIyP/IyMj6iMjIzUAAAAAAAAAACwsLAgsLCyhLCws/yYmJv8DAwP/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AgIC/x8fH/8jIyP/IyMjoSMjIwgAAAAAAAAAAAAAAAAsLCwxLCws2ywsLP8kJCT/AwMD/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8CAgL/HR0d/yQkJP8kJCTbIyMjMQAAAAAAAAAAAAAAAAAAAAAsLCwBLCwsVywsLOgsLCz/JiYm/wsLC/8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wkJCf8gICD/JCQk/yQkJOgkJCRXJCQkAQAAAAAAAAAAAAAAAAAAAAAAAAAALCwsAywsLFcsLCzbLCws/ywsLP8mJib/GBgY/xMTE/8LCwv/CwsL/wsLC/8LCwv/CwsL/woKCv8KCgr/CgoK/woKCv8KCgr/CgoK/woKCv8KCgr/CgoK/woKCv8KCgr/CgoK/woKCv8KCgr/CgoK/woKCv8KCgr/CgoK/woKCv8JCQn/CQkJ/xAQEP8VFRX/ICAg/yUlJf8lJSX/JCQk2yQkJFckJCQDAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAACwsLAEsLCwxLCwsoSwsLOosLCz+LCws/ysrK/8rKyv/Kysr/ysrK/8qKir/Kioq/yoqKv8qKir/Kioq/ykpKf8pKSn/KSkp/ykpKf8pKSn/KCgo/ygoKP8oKCj/KCgo/ygoKP8nJyf/Jycn/ycnJ/8nJyf/JiYm/yYmJv8mJib/JiYm/yYmJv8lJSX/JSUl/iUlJeolJSWhJSUlMSQkJAEAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAALCwsCCwsLDUsLCx3LCwsrCsrK8QrKyvKKysryisrK8orKyvKKioqyioqKsoqKirKKioqyioqKsopKSnKKSkpyikpKcopKSnKKSkpyigoKMooKCjKKCgoyigoKMooKCjKJycnyicnJ8onJyfKJycnyiYmJsomJibKJiYmyiYmJsQmJiasJSUldyUlJTUlJSUIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAALCwsBSwsLAwrKysOKysrDisrKw4rKysOKysrDioqKg4qKioOKioqDioqKg4qKioOKSkpDikpKQ4pKSkOKSkpDikpKQ4oKCgOKCgoDigoKA4oKCgOJycnDicnJw4nJycOJycnDicnJw4mJiYOJiYmDiYmJgwmJiYFAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA/4AAAAH/AAD8AAAAAD8AAPAAAAAADwAA4AAAAAAHAADAAAAAAAMAAMAAAAAAAwAAgAAAAAABAACAAAAAAAEAAIAAAAAAAQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAgAAAAAABAACAAAAAAAEAAIAAAAAAAQAAwAAAAAADAADAAAAAAAMAAOAAAAAABwAA8AAAAAAPAAD8AAAAAD8AAP+AAAAB/wAAKAAAAEAAAACAAAAAAQAgAAAAAAAAQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAIyMjBiIiIiEiIiJFIiIiYiIiInMiIiJ2IiIidiIiInYhISF2ISEhdiEhIXYhISF2ISEhdiEhIXYgICB2ICAgdiAgIHYgICB2ICAgdiAgIHYfHx92Hx8fdh8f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AP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/xcXF/8cHBz/HBwcuhwcHBEAAAAAAAAAAAAAAAAAAAAAJSUlVCUlJfYlJSX/BwcH/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8FBQX/HBwc/xwcHPYcHBxUAAAAAAAAAAAAAAAAJSUlBiUlJaolJSX/FxcX/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/xISEv8cHBz/HBwcqhwcHAYAAAAAAAAAACYmJiElJSXeJSUl/wwMDP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8JCQn/HBwc/xwcHN4cHBwhAAAAAAAAAAAmJiZFJiYm9SUlJf8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/xwcHP8cHBz1HBwcRQAAAAAAAAAAJiYmYiYmJv4fHx//AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8XFxf/HR0d/hwcHGIAAAAAAAAAACYmJnMmJib/HBwc/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/FhYW/x0dHf8dHR1zAAAAAAAAAAAmJiZ2JiYm/xwcHP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAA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L/99US//XT0j/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8fFwf/fF4b/3xeG/98Xhz/fF8c/3xfHP98Xhv/DwwD/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8eDgX/djYU/3Y1E/92NBP/ekck/31TLv99Uy//fVMw/wAAAP8AAAD/AAAA/wAAAP8AAAD/GRkZ/yIiIv8iIiJ2AAAAAAAAAAArKyt2Kysr/yAgIP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/xoaGv8iIiL/IiIidgAAAAAAAAAAKysrcysrK/8gICD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8aGhr/IiIi/yIiInMAAAAAAAAAACwsLGIrKyv+IyMj/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/HBwc/yIiIv4iIiJiAAAAAAAAAAAsLCxFLCws9SwsLP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/yMjI/8iIiL1IiIiRQAAAAAAAAAALCwsISwsLN4sLCz/Dg4O/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wsLC/8jIyP/IyMj3iIiIiEAAAAAAAAAACwsLAYsLCyqLCws/xsbG/8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8WFhb/IyMj/yMjI6ojIyMGAAAAAAAAAAAAAAAALCwsVCwsLPYsLCz/CAgI/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAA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",
+  "tweaks": [
+    {
+      "key": "WPFTweaksActivity",
+      "content": "Activity History - Disable",
+      "description": "Stops Windows from publishing or uploading user activities while preserving clipboard history.",
+      "category": "Essential Tweaks",
+      "type": "CheckBox",
+      "panel": "1",
+      "presets": [
+        "Standard",
+        "Advanced"
+      ],
+      "hasRegistry": true,
+      "hasService": false,
+      "hasScript": false,
+      "link": null
+    },
+    {
+      "key": "WPFTweaksHiber",
+      "content": "Hibernation - Disable",
+      "description": "Disables Windows hibernation and removes hiberfil.sys to reclaim disk space on desktops. Not recommended on laptops that rely on hibernate-on-critical-battery or Fast Startup.",
+      "category": "Essential Tweaks",
+      "type": "CheckBox",
+      "panel": "1",
+      "presets": [],
+      "hasRegistry": true,
+      "hasService": false,
+      "hasScript": true,
+      "link": null
+    },
+    {
+      "key": "WPFTweaksWidget",
+      "content": "Widgets - Remove",
+      "description": "Disables Windows Widgets policies, hides the Taskbar Widgets button, and removes widget packages cleanly on Windows 11.",
+      "category": "Essential Tweaks",
+      "type": "CheckBox",
+      "panel": "1",
+      "presets": [
+        "Advanced"
+      ],
+      "hasRegistry": true,
+      "hasService": false,
+      "hasScript": true,
+      "link": null
+    },
+    {
+      "key": "WPFTweaksRevertStartMenu",
+      "content": "Start Menu Previous Layout - Enable",
+      "description": "Bring back the old Start Menu layout from before the gradual rollout of the new one in 25H2. On newer Windows 11 builds (25H2+ / 26H2) Microsoft retired this feature flag so it may have no effect.",
+      "category": "Essential Tweaks",
+      "type": "CheckBox",
+      "panel": "1",
+      "presets": [
+        "Advanced"
+      ],
+      "hasRegistry": true,
+      "hasService": false,
+      "hasScript": false,
+      "link": null
+    },
+    {
+      "key": "WPFTweaksDisableStoreSearch",
+      "content": "Microsoft Store Recommended Search Results - Disable",
+      "description": "Will not display recommended Microsoft Store apps when searching for apps in the Start menu.",
+      "category": "Essential Tweaks",
+      "type": "CheckBox",
+      "panel": "1",
+      "presets": [
+        "Advanced"
+      ],
+      "hasRegistry": false,
+      "hasService": false,
+      "hasScript": true,
+      "link": null
+    },
+    {
+      "key": "WPFTweaksLocation",
+      "content": "Location Tracking - Disable",
+      "description": "Disables Location Tracking.",
+      "category": "Essential Tweaks",
+      "type": "CheckBox",
+      "panel": "1",
+      "presets": [
+        "Standard",
+        "Advanced"
+      ],
+      "hasRegistry": true,
+      "hasService": true,
+      "hasScript": false,
+      "link": null
+    },
+    {
+      "key": "WPFTweaksServices",
+      "content": "Services - Set to Manual / Disable",
+      "description": "Switches MapsBroker to Manual startup (keeps StorSvc on Manual) and disables DiagTrack, CscService (Offline Files), and SharedAccess (ICS) to trim unnecessary background services.",
+      "category": "Essential Tweaks",
+      "type": "CheckBox",
+      "panel": "1",
+      "presets": [
+        "Standard",
+        "Minimal",
+        "Advanced"
+      ],
+      "hasRegistry": false,
+      "hasService": true,
+      "hasScript": false,
+      "link": null
+    },
+    {
+      "key": "WPFTweaksSvcHostSplitting",
+      "content": "svchost.exe Splitting - Disable",
+      "description": "Disables service-host splitting to reduce the number of svchost.exe processes and modestly lower memory overhead. Recommended for low-performance systems with 12 GB of RAM or less. Can interfere with Xbox services. Restart Windows after changing this setting.",
+      "category": "Advanced Tweaks",
+      "type": "CheckBox",
+      "panel": "1",
+      "presets": [],
+      "hasRegistry": false,
+      "hasService": false,
+      "hasScript": true,
+      "link": null
+    },
+    {
+      "key": "WPFTweaksBraveDebloat",
+      "content": "Brave Browser - Debloat",
+      "description": "Disables various annoyances like Brave Rewards, Leo AI, Crypto Wallet and VPN.",
+      "category": "Advanced Tweaks",
+      "type": "CheckBox",
+      "panel": "1",
+      "presets": [],
+      "hasRegistry": true,
+      "hasService": false,
+      "hasScript": false,
+      "link": null
+    },
+    {
+      "key": "WPFTweaksDisableWarningForUnsignedRdp",
+      "content": "RDP Unsigned File Warnings - Disable",
+      "description": "Disables warnings shown when launching unsigned RDP files introduced with the latest Windows 10 and 11 updates.",
+      "category": "Advanced Tweaks",
+      "type": "CheckBox",
+      "panel": "1",
+      "presets": [],
+      "hasRegistry": true,
+      "hasService": false,
+      "hasScript": false,
+      "link": null
+    },
+    {
+      "key": "WPFTweaksEdgeDebloat",
+      "content": "Microsoft Edge - Debloat",
+      "description": "Disables various telemetry options, popups, and other annoyances in Edge.",
+      "category": "Advanced Tweaks",
+      "type": "CheckBox",
+      "panel": "1",
+      "presets": [],
+      "hasRegistry": true,
+      "hasService": false,
+      "hasScript": false,
+      "link": null
+    },
+    {
+      "key": "WPFTweaksConsumerFeatures",
+      "content": "ConsumerFeatures - Disable",
+      "description": "Stops promoted app installs and reduces app suggestions from Microsoft Store content.",
+      "category": "Essential Tweaks",
+      "type": "CheckBox",
+      "panel": "1",
+      "presets": [
+        "Standard",
+        "Minimal",
+        "Advanced"
+      ],
+      "hasRegistry": true,
+      "hasService": false,
+      "hasScript": false,
+      "link": null
+    },
+    {
+      "key": "WPFTweaksTelemetry",
+      "content": "Telemetry - Disable",
+      "description": "Disables Microsoft Telemetry.",
+      "category": "Essential Tweaks",
+      "type": "CheckBox",
+      "panel": "1",
+      "presets": [
+        "Standard",
+        "Minimal",
+        "Advanced"
+      ],
+      "hasRegistry": true,
+      "hasService": true,
+      "hasScript": true,
+      "link": null
+    },
+    {
+      "key": "WPFTweaksDeliveryOptimization",
+      "content": "Delivery Optimization - Disable",
+      "description": "Stops Windows from using your bandwidth to upload updates to other PCs on the internet or local network.",
+      "category": "Essential Tweaks",
+      "type": "CheckBox",
+      "panel": "1",
+      "presets": [
+        "Standard",
+        "Advanced"
+      ],
+      "hasRegistry": true,
+      "hasService": false,
+      "hasScript": false,
+      "link": null
+    },
+    {
+      "key": "WPFTweaksRemoveEdge",
+      "content": "Microsoft Edge - Remove",
+      "description": "Uninstalls Microsoft Edge by creating dummy MicrosoftEdge.exe file in the legacy Edge folder and invoking the official Edge setup uninstaller.",
+      "category": "Advanced Tweaks",
+      "type": "CheckBox",
+      "panel": "1",
+      "presets": [],
+      "hasRegistry": false,
+      "hasService": false,
+      "hasScript": true,
+      "link": null
+    },
+    {
+      "key": "WPFTweaksDisableBitLocker",
+      "content": "BitLocker - Disable",
+      "description": "Disables BitLocker.",
+      "category": "Essential Tweaks",
+      "type": "CheckBox",
+      "panel": "1",
+      "presets": [],
+      "hasRegistry": false,
+      "hasService": false,
+      "hasScript": true,
+      "link": null
+    },
+    {
+      "key": "WPFTweaksUTC",
+      "content": "Date & Time - Set Time to UTC",
+      "description": "Essential for computers that are dual booting. Fixes the time sync with Linux systems.",
+      "category": "Advanced Tweaks",
+      "type": "CheckBox",
+      "panel": "1",
+      "presets": [],
+      "hasRegistry": true,
+      "hasService": false,
+      "hasScript": false,
+      "link": null
+    },
+    {
+      "key": "WPFTweaksRemoveOneDrive",
+      "content": "Microsoft OneDrive - Remove",
+      "description": "Denies permission to remove OneDrive user files, then uses its own uninstaller to remove it and restores the original permission afterward.",
+      "category": "Advanced Tweaks",
+      "type": "CheckBox",
+      "panel": "1",
+      "presets": [
+        "Advanced"
+      ],
+      "hasRegistry": false,
+      "hasService": false,
+      "hasScript": true,
+      "link": null
+    },
+    {
+      "key": "WPFTweaksRemoveHomeAndGallery",
+      "content": "File Explorer Home and Gallery - Disable",
+      "description": "Removes the Home and Gallery from Explorer and sets This PC as default.",
+      "category": "Advanced Tweaks",
+      "type": "CheckBox",
+      "panel": "1",
+      "presets": [],
+      "hasRegistry": true,
+      "hasService": false,
+      "hasScript": false,
+      "link": null
+    },
+    {
+      "key": "WPFTweaksDisplay",
+      "content": "Visual Effects - Set to Best Performance",
+      "description": "Sets the system preferences to performance. You can do this manually with sysdm.cpl as well.",
+      "category": "Advanced Tweaks",
+      "type": "CheckBox",
+      "panel": "1",
+      "presets": [],
+      "hasRegistry": true,
+      "hasService": false,
+      "hasScript": true,
+      "link": null
+    },
+    {
+      "key": "WPFTweaksReservedStorage",
+      "content": "Disable Reserved Storage",
+      "description": "Disables Windows Reserved Storage (7-10 GB held for updates/temp files). Recommended only on small drives. Re-enable before major Windows feature updates to avoid installation failures.",
+      "category": "Advanced Tweaks",
+      "type": "CheckBox",
+      "panel": "1",
+      "presets": [],
+      "hasRegistry": false,
+      "hasService": false,
+      "hasScript": true,
+      "link": null
+    },
+    {
+      "key": "WPFTweaksEndTaskOnTaskbar",
+      "content": "End Task With Right Click - Enable",
+      "description": "Enables option to end task when right-clicking a program in the taskbar.",
+      "category": "Essential Tweaks",
+      "type": "CheckBox",
+      "panel": "1",
+      "presets": [
+        "Standard",
+        "Advanced"
+      ],
+      "hasRegistry": true,
+      "hasService": false,
+      "hasScript": false,
+      "link": null
+    },
+    {
+      "key": "WPFTweaksStorage",
+      "content": "Storage Sense - Disable",
+      "description": "Storage Sense deletes temp files automatically.",
+      "category": "Advanced Tweaks",
+      "type": "CheckBox",
+      "panel": "1",
+      "presets": [],
+      "hasRegistry": true,
+      "hasService": false,
+      "hasScript": false,
+      "link": null
+    },
+    {
+      "key": "WPFTweaksWindowsAI",
+      "content": "Windows AI - Disable And Remove",
+      "description": "Removes and disables Copilot, Windows Recall, Notepad AI, and AI Components across Windows 11.",
+      "category": "Advanced Tweaks",
+      "type": "CheckBox",
+      "panel": "1",
+      "presets": [
+        "Advanced"
+      ],
+      "hasRegistry": true,
+      "hasService": false,
+      "hasScript": true,
+      "link": null
+    },
+    {
+      "key": "WPFTweaksWPBT",
+      "content": "Windows Platform Binary Table (WPBT) - Disable",
+      "description": "If enabled, WPBT allows your computer vendor to execute programs at boot time, such as anti-theft software, software drivers, as well as force install software without user consent. Poses potential security risk.",
+      "category": "Essential Tweaks",
+      "type": "CheckBox",
+      "panel": "1",
+      "presets": [
+        "Standard",
+        "Minimal",
+        "Advanced"
+      ],
+      "hasRegistry": true,
+      "hasService": false,
+      "hasScript": false,
+      "link": null
+    },
+    {
+      "key": "WPFTweaksPreventDeviceMetadataFromNetwork",
+      "content": "Prevent Device Companion Apps",
+      "description": "Prevents additional software from being installed when plugging in devices (e.g. Ads when plugging in a monitor). Poses potential security risk.",
+      "category": "Essential Tweaks",
+      "type": "CheckBox",
+      "panel": "1",
+      "presets": [],
+      "hasRegistry": true,
+      "hasService": false,
+      "hasScript": false,
+      "link": null
+    },
+    {
+      "key": "WPFTweaksRazerBlock",
+      "content": "Razer Software Auto-Install - Disable",
+      "description": "Blocks ALL Razer Software installations. The hardware works fine without any software.",
+      "category": "Advanced Tweaks",
+      "type": "CheckBox",
+      "panel": "1",
+      "presets": [],
+      "hasRegistry": true,
+      "hasService": false,
+      "hasScript": true,
+      "link": null
+    },
+    {
+      "key": "WPFTweaksLogiBlock",
+      "content": "Logitech Download Assistant Auto-Install - Disable",
+      "description": "Blocks the Logi Download Assistant that Windows Update keeps reinstalling with Logitech device drivers. Logitech hardware keeps working without it.",
+      "category": "Advanced Tweaks",
+      "type": "CheckBox",
+      "panel": "1",
+      "presets": [],
+      "hasRegistry": false,
+      "hasService": false,
+      "hasScript": true,
+      "link": null
+    },
+    {
+      "key": "WPFTweaksDisableNotifications",
+      "content": "System Tray Notifications & Calendar - Disable",
+      "description": "Disables all Notifications INCLUDING Calendar.",
+      "category": "Advanced Tweaks",
+      "type": "CheckBox",
+      "panel": "1",
+      "presets": [],
+      "hasRegistry": true,
+      "hasService": false,
+      "hasScript": false,
+      "link": null
+    },
+    {
+      "key": "WPFTweaksBlockAdobeNet",
+      "content": "Adobe URL Block List - Enable",
+      "description": "Reduces user interruptions by selectively blocking connections to Adobe's activation and telemetry servers. Credit: Ruddernation-Designs",
+      "category": "Advanced Tweaks",
+      "type": "CheckBox",
+      "panel": "1",
+      "presets": [],
+      "hasRegistry": false,
+      "hasService": false,
+      "hasScript": true,
+      "link": null
+    },
+    {
+      "key": "WPFTweaksRightClickMenu",
+      "content": "Right-Click Menu Previous Layout - Enable",
+      "description": "Restores the classic context menu when right-clicking in File Explorer, replacing the simplified Windows 11 version.",
+      "category": "Advanced Tweaks",
+      "type": "CheckBox",
+      "panel": "1",
+      "presets": [
+        "Advanced"
+      ],
+      "hasRegistry": false,
+      "hasService": false,
+      "hasScript": true,
+      "link": null
+    },
+    {
+      "key": "WPFTweaksIPv46",
+      "content": "IPv6 - Set IPv4 as Preferred",
+      "description": "Setting the IPv4 preference can have latency and security benefits on private networks where IPv6 is not configured.",
+      "category": "Advanced Tweaks",
+      "type": "CheckBox",
+      "panel": "1",
+      "presets": [],
+      "hasRegistry": true,
+      "hasService": false,
+      "hasScript": false,
+      "link": null
+    },
+    {
+      "key": "WPFTweaksTeredo",
+      "content": "Teredo - Disable",
+      "description": "Teredo network tunneling is an IPv6 feature that can cause additional latency, but may cause problems with some games.",
+      "category": "Advanced Tweaks",
+      "type": "CheckBox",
+      "panel": "1",
+      "presets": [],
+      "hasRegistry": false,
+      "hasService": false,
+      "hasScript": true,
+      "link": null
+    },
+    {
+      "key": "WPFTweaksDisableSearchIndexing",
+      "content": "Windows Search Indexing - Disable",
+      "description": "Stops and disables the Windows Search service (WSearch) to cut background disk activity, mainly useful on mechanical hard drives. Warning: file searches in Explorer and the Start menu become much slower because Windows no longer maintains a search index. Undo restores the service and starts it again.",
+      "category": "Advanced Tweaks",
+      "type": "CheckBox",
+      "panel": "1",
+      "presets": [],
+      "hasRegistry": false,
+      "hasService": true,
+      "hasScript": true,
+      "link": null
+    },
+    {
+      "key": "WPFTweaksDisableIPv6",
+      "content": "IPv6 - Disable",
+      "description": "Disables IPv6.",
+      "category": "Advanced Tweaks",
+      "type": "CheckBox",
+      "panel": "1",
+      "presets": [],
+      "hasRegistry": true,
+      "hasService": false,
+      "hasScript": true,
+      "link": null
+    },
+    {
+      "key": "WPFTweaksDisableBGapps",
+      "content": "Background Apps - Disable",
+      "description": "Disables all Microsoft Store apps from running in the background across Windows 10 and Windows 11.",
+      "category": "Advanced Tweaks",
+      "type": "CheckBox",
+      "panel": "1",
+      "presets": [],
+      "hasRegistry": true,
+      "hasService": false,
+      "hasScript": false,
+      "link": null
+    },
+    {
+      "key": "WPFTweaksDisableExplorerAutoDiscovery",
+      "content": "File Explorer Automatic Folder Discovery - Disable",
+      "description": "Windows Explorer automatically tries to guess the type of the folder based on its contents, slowing down the browsing experience. WARNING! Will disable File Explorer grouping.",
+      "category": "Essential Tweaks",
+      "type": "CheckBox",
+      "panel": "1",
+      "presets": [
+        "Standard",
+        "Advanced"
+      ],
+      "hasRegistry": false,
+      "hasService": false,
+      "hasScript": true,
+      "link": null
+    },
+    {
+      "key": "WPFToggleDetailedBSoD",
+      "content": "BSoD Verbose Mode",
+      "description": "Gives more information when you blue screen.",
+      "category": "Customize Preferences",
+      "type": "Toggle",
+      "panel": "2",
+      "presets": [],
+      "hasRegistry": true,
+      "hasService": false,
+      "hasScript": false,
+      "link": null
+    },
+    {
+      "key": "WPFToggleBatteryPercentage",
+      "content": "System Tray Battery Percentage",
+      "description": "Shows numeric battery percentage next to the battery icon in the system tray.",
+      "category": "Customize Preferences",
+      "type": "Toggle",
+      "panel": "2",
+      "presets": [],
+      "hasRegistry": true,
+      "hasService": false,
+      "hasScript": false,
+      "link": null
+    },
+    {
+      "key": "WPFToggleDarkMode",
+      "content": "Dark Theme for Windows",
+      "description": "Dark Mode for the system and applications.",
+      "category": "Customize Preferences",
+      "type": "Toggle",
+      "panel": "2",
+      "presets": [],
+      "hasRegistry": true,
+      "hasService": false,
+      "hasScript": true,
+      "link": null
+    },
+    {
+      "key": "WPFToggleShowExt",
+      "content": "File Explorer File Extensions",
+      "description": "Shows .file extensions in Explorer (.exe, .png, etc.)",
+      "category": "Customize Preferences",
+      "type": "Toggle",
+      "panel": "2",
+      "presets": [],
+      "hasRegistry": true,
+      "hasService": false,
+      "hasScript": true,
+      "link": null
+    },
+    {
+      "key": "WPFToggleHiddenFiles",
+      "content": "File Explorer Hidden Files",
+      "description": "Reveals hidden files in Explorer.",
+      "category": "Customize Preferences",
+      "type": "Toggle",
+      "panel": "2",
+      "presets": [],
+      "hasRegistry": true,
+      "hasService": false,
+      "hasScript": true,
+      "link": null
+    },
+    {
+      "key": "WPFToggleVerboseLogon",
+      "content": "Logon Verbose Mode",
+      "description": "Show detailed messages during startup/shutdown.",
+      "category": "Customize Preferences",
+      "type": "Toggle",
+      "panel": "2",
+      "presets": [],
+      "hasRegistry": true,
+      "hasService": false,
+      "hasScript": false,
+      "link": null
+    },
+    {
+      "key": "WPFToggleNewOutlook",
+      "content": "Microsoft Outlook New Version",
+      "description": "This will ensure the new Outlook application is used.",
+      "category": "Customize Preferences",
+      "type": "Toggle",
+      "panel": "2",
+      "presets": [],
+      "hasRegistry": true,
+      "hasService": false,
+      "hasScript": false,
+      "link": null
+    },
+    {
+      "key": "WPFToggleScrollbars",
+      "content": "Scrollbars Always Visible",
+      "description": "If enabled, scrollbars will always be visible. If disabled, Windows will automatically hide scrollbars when not in use.",
+      "category": "Customize Preferences",
+      "type": "Toggle",
+      "panel": "2",
+      "presets": [],
+      "hasRegistry": true,
+      "hasService": false,
+      "hasScript": false,
+      "link": null
+    },
+    {
+      "key": "WPFToggleMouseAcceleration",
+      "content": "Mouse Acceleration",
+      "description": "Makes it so Cursor movement is affected by the speed of your physical mouse movements.",
+      "category": "Customize Preferences",
+      "type": "Toggle",
+      "panel": "2",
+      "presets": [],
+      "hasRegistry": true,
+      "hasService": false,
+      "hasScript": false,
+      "link": null
+    },
+    {
+      "key": "WPFToggleNumLock",
+      "content": "Num Lock on Startup",
+      "description": "Toggle the Num Lock key state when your computer starts.",
+      "category": "Customize Preferences",
+      "type": "Toggle",
+      "panel": "2",
+      "presets": [],
+      "hasRegistry": true,
+      "hasService": false,
+      "hasScript": false,
+      "link": null
+    },
+    {
+      "key": "WPFToggleWindowSnapping",
+      "content": "Window Snapping",
+      "description": "Toggles the window snapping feature when dragging windows.",
+      "category": "Customize Preferences",
+      "type": "Toggle",
+      "panel": "2",
+      "presets": [],
+      "hasRegistry": true,
+      "hasService": false,
+      "hasScript": false,
+      "link": null
+    },
+    {
+      "key": "WPFToggleStandbyFix",
+      "content": "S0 Sleep Network Connectivity",
+      "description": "Controls whether Windows maintains network connectivity during S0 Modern Standby low-power idle on supported laptops.",
+      "category": "Customize Preferences",
+      "type": "Toggle",
+      "panel": "2",
+      "presets": [],
+      "hasRegistry": true,
+      "hasService": false,
+      "hasScript": false,
+      "link": null
+    },
+    {
+      "key": "WPFToggleHideSettingsHome",
+      "content": "Settings Home Page",
+      "description": "Toggles the Home Page in the Windows Settings app.",
+      "category": "Customize Preferences",
+      "type": "Toggle",
+      "panel": "2",
+      "presets": [],
+      "hasRegistry": true,
+      "hasService": false,
+      "hasScript": false,
+      "link": null
+    },
+    {
+      "key": "WPFToggleBingSearch",
+      "content": "Start Menu Bing Search",
+      "description": "Toggles Bing web search results and web suggestions in Windows Search.",
+      "category": "Customize Preferences",
+      "type": "Toggle",
+      "panel": "2",
+      "presets": [],
+      "hasRegistry": true,
+      "hasService": false,
+      "hasScript": true,
+      "link": null
+    },
+    {
+      "key": "WPFToggleLoginBlur",
+      "content": "Logon Screen Acrylic Blur",
+      "description": "Toggles the acrylic blur effect on login screen background.",
+      "category": "Customize Preferences",
+      "type": "Toggle",
+      "panel": "2",
+      "presets": [],
+      "hasRegistry": true,
+      "hasService": false,
+      "hasScript": false,
+      "link": null
+    },
+    {
+      "key": "WPFToggleDisableLockscreen",
+      "content": "Lock Screen - Disable",
+      "description": "Skips the lock screen entirely and goes directly to the sign-in screen on boot and wake.",
+      "category": "Customize Preferences",
+      "type": "Toggle",
+      "panel": "2",
+      "presets": [],
+      "hasRegistry": true,
+      "hasService": false,
+      "hasScript": false,
+      "link": null
+    },
+    {
+      "key": "WPFToggleStartMenuRecommendations",
+      "content": "Start Menu Recommendations",
+      "description": "Toggles the recommendations section in the Start Menu. WARNING: This will also disable Windows Spotlight on your Lock Screen as a side effect.",
+      "category": "Customize Preferences",
+      "type": "Toggle",
+      "panel": "2",
+      "presets": [],
+      "hasRegistry": true,
+      "hasService": false,
+      "hasScript": true,
+      "link": null
+    },
+    {
+      "key": "WPFToggleStickyKeys",
+      "content": "Sticky Keys",
+      "description": "Toggles the Sticky Keys shortcut prompt that activates when pressing Shift five times.",
+      "category": "Customize Preferences",
+      "type": "Toggle",
+      "panel": "2",
+      "presets": [],
+      "hasRegistry": true,
+      "hasService": false,
+      "hasScript": false,
+      "link": null
+    },
+    {
+      "key": "WPFToggleTaskbarAlignment",
+      "content": "Taskbar Centered Icons",
+      "description": "Toggles the Taskbar alignment either to the left or center.",
+      "category": "Customize Preferences",
+      "type": "Toggle",
+      "panel": "2",
+      "presets": [],
+      "hasRegistry": true,
+      "hasService": false,
+      "hasScript": true,
+      "link": null
+    },
+    {
+      "key": "WPFToggleTaskbarSearch",
+      "content": "Taskbar Search Icon",
+      "description": "Toggles the Search Button on the Taskbar.",
+      "category": "Customize Preferences",
+      "type": "Toggle",
+      "panel": "2",
+      "presets": [],
+      "hasRegistry": true,
+      "hasService": false,
+      "hasScript": false,
+      "link": null
+    },
+    {
+      "key": "WPFToggleTaskView",
+      "content": "Taskbar Task View Icon",
+      "description": "Toggles the Task View Button in the Taskbar.",
+      "category": "Customize Preferences",
+      "type": "Toggle",
+      "panel": "2",
+      "presets": [],
+      "hasRegistry": true,
+      "hasService": false,
+      "hasScript": false,
+      "link": null
+    },
+    {
+      "key": "WPFToggleLongPaths",
+      "content": "Enable Long Paths",
+      "description": "Toggles support for file paths longer than 260 characters in Explorer.",
+      "category": "Customize Preferences",
+      "type": "Toggle",
+      "panel": "2",
+      "presets": [],
+      "hasRegistry": true,
+      "hasService": false,
+      "hasScript": false,
+      "link": null
+    },
+    {
+      "key": "WPFchangedns",
+      "content": "DNS - Set to:",
+      "description": "Configures active network adapters to use the selected DNS provider (or benchmarks providers when set to Fastest) during Run Tweaks.",
+      "category": "Advanced Tweaks",
+      "type": "Combobox",
+      "panel": "1",
+      "presets": [],
+      "hasRegistry": false,
+      "hasService": false,
+      "hasScript": false,
+      "link": null
+    },
+    {
+      "key": "WPFAddUltPerf",
+      "content": "Ultimate Performance Profile - Enable",
+      "description": "Duplicates and activates the hidden Windows Ultimate Performance power plan for maximum desktop responsiveness.",
+      "category": "Custom Powerplan",
+      "type": "Button",
+      "panel": "2",
+      "presets": [],
+      "hasRegistry": false,
+      "hasService": false,
+      "hasScript": false,
+      "link": null
+    },
+    {
+      "key": "WPFRemoveUltPerf",
+      "content": "Ultimate Performance Profile - Disable",
+      "description": "Restores the default Windows power plans and removes custom Ultimate Performance schemes.",
+      "category": "Custom Powerplan",
+      "type": "Button",
+      "panel": "2",
+      "presets": [],
+      "hasRegistry": false,
+      "hasService": false,
+      "hasScript": false,
+      "link": null
+    }
+  ],
+  "proTweaks": [
+    {
+      "id": "01",
+      "category": "CPU",
+      "title": "GlobalTimerResolutionRequests = 1",
+      "target": "HKLM\\...\\Session Manager\\kernel -> GlobalTimerResolutionRequests = 1",
+      "restore": "Restore -> Remove GlobalTimerResolutionRequests",
+      "search": "01 timer resolution globaltimerresolutionrequests kernel 0.5ms 1ms"
+    },
+    {
+      "id": "02",
+      "category": "CPU",
+      "title": "CPU Foreground Quantum (Win32PrioritySeparation)",
+      "target": "HKLM\\...\\PriorityControl -> Win32PrioritySeparation",
+      "restore": "Restore -> Win32PrioritySeparation = 0x2 (Windows Default)",
+      "search": "02 cpu foreground quantum win32priorityseparation 0x26 0x2a 0x28"
+    },
+    {
+      "id": "03",
+      "category": "CPU",
+      "title": "Disable CPU Power Throttling",
+      "target": "HKLM\\...\\Power\\PowerThrottling -> PowerThrottlingOff = 1",
+      "restore": "Restore -> Remove PowerThrottlingOff",
+      "search": "03 power throttling ecoqos powerthrottlingoff"
+    },
+    {
+      "id": "04",
+      "category": "CPU",
+      "title": "Disable CPU Core Parking (100% AC)",
+      "target": "powercfg 54533251-... / 0cc5b647-c1df-4637-891a-dec35c318583 = 100%",
+      "restore": "Restore -> AC Min Cores = 10% (Attributes=1)",
+      "search": "04 cpu core parking 0cc5b647 attributes powercfg"
+    },
+    {
+      "id": "05",
+      "category": "CPU",
+      "title": "Hybrid CPU Thread Scheduling (P-Cores)",
+      "target": "powercfg 54533251-... / 93b8b6dc-0698-4d1c-9ee4-0644e900c85d = 2",
+      "restore": "Restore -> Hetero Policy AC = 5 (Automatic, Attributes=1)",
+      "search": "05 hybrid cpu thread scheduling p-cores hetero 93b8b6dc"
+    },
+    {
+      "id": "06",
+      "category": "CPU",
+      "title": "Processor Idle Demote / Promote (100% AC)",
+      "target": "powercfg 4b92d758-... & 7b224883-... = 100% (C-State Bypass)",
+      "restore": "Restore -> Idle Demote=40% / Promote=60%",
+      "search": "06 idle demote promote c-state micro stutter 4b92d758 7b224883"
+    },
+    {
+      "id": "07",
+      "category": "CPU",
+      "title": "Disable S0 Modern Standby",
+      "target": "HKLM\\...\\Control\\Power -> PlatformAoAcOverride = 0",
+      "restore": "Restore -> Remove PlatformAoAcOverride",
+      "search": "07 s0 modern standby platformaoacoverride"
+    },
+    {
+      "id": "08",
+      "category": "CPU",
+      "title": "Disable VBS & HVCI Memory Integrity",
+      "target": "DeviceGuard EnableVBS=0, HVCI=0 + bcdedit hypervisorlaunchtype off",
+      "restore": "Restore -> Enable VBS/HVCI=1 + bcdedit hypervisorlaunchtype auto",
+      "search": "08 vbs hvci memory integrity deviceguard bcdedit hypervisorlaunchtype"
+    },
+    {
+      "id": "09",
+      "category": "GPU",
+      "title": "Disable Multiplane Overlay (MPO)",
+      "target": "HKLM\\SOFTWARE\\Microsoft\\Windows\\Dwm -> OverlayTestMode = 5",
+      "restore": "Restore -> Remove Dwm OverlayTestMode",
+      "search": "09 mpo multiplane overlay overlaytestmode dwm vrr flicker"
+    },
+    {
+      "id": "10",
+      "category": "GPU",
+      "title": "Hardware-Accelerated GPU Scheduling (HwSchMode)",
+      "target": "HKLM\\...\\Control\\GraphicsDrivers -> HwSchMode = 1 or 2",
+      "restore": "Restore -> HwSchMode = 2 (Windows Default)",
+      "search": "10 hags hardware accelerated gpu scheduling hwschmode graphicsdrivers vram"
+    },
+    {
+      "id": "11",
+      "category": "GPU",
+      "title": "TDR GPU Timeout Protection (10s)",
+      "target": "HKLM\\...\\Control\\GraphicsDrivers -> TdrDelay=10, TdrDdiDelay=10",
+      "restore": "Restore -> Remove TdrDelay / TdrDdiDelay",
+      "search": "11 tdr timeout delay tdrdelay tdrddidelay shader"
+    },
+    {
+      "id": "12",
+      "category": "GPU",
+      "title": "MMCSS Games Profile Tuning",
+      "target": "Multimedia\\SystemProfile\\Tasks\\Games -> GPU Pri=8, Pri=6, High/High",
+      "restore": "Restore -> Priority=2, Medium, Normal",
+      "search": "12 mmcss games profile priority sfio scheduling category"
+    },
+    {
+      "id": "13",
+      "category": "GPU",
+      "title": "Disable Fullscreen Optimizations Globally",
+      "target": "HKCU\\System\\GameConfigStore -> GameDVR_FSEBehaviorMode = 2",
+      "restore": "Restore -> GameConfigStore FSE = 0 / 0 / 0",
+      "search": "13 fullscreen optimizations fse gamedvr_fsebehaviormode dxgihonor"
+    },
+    {
+      "id": "14",
+      "category": "GPU",
+      "title": "Disable GameDVR & Background Capture",
+      "target": "Policies\\Windows\\GameDVR AllowGameDVR=0 + AppCaptureEnabled=0",
+      "restore": "Restore -> Remove AllowGameDVR + AppCaptureEnabled=1",
+      "search": "14 gamedvr capture allowgamedvr appcaptureenabled"
+    },
+    {
+      "id": "15",
+      "category": "GPU",
+      "title": "Disable Game Bar & Auto Game Mode",
+      "target": "HKCU\\Software\\Microsoft\\GameBar -> AutoGameModeEnabled=0",
+      "restore": "Restore -> GameBar Enabled = 1 / 1 / 1",
+      "search": "15 game bar presence writer auto game mode nexus"
+    },
+    {
+      "id": "16",
+      "category": "PCI",
+      "title": "Per-Device PCI MSI Mode, Priority & Core Affinity",
+      "target": "Enum\\PCI\\* -> MSISupported, DevicePriority, DevicePolicy=4, AssignmentSetOverride",
+      "restore": "Restore -> PCI Priority=2, Affinity=<AUTO>",
+      "search": "16 pci msi mode interrupt priority affinity gpu xhci nic assignmentsetoverride"
+    },
+    {
+      "id": "17",
+      "category": "MEM",
+      "title": "Disable Memory Compression & Page Combining",
+      "target": "Disable-MMAgent -MemoryCompression -PageCombining",
+      "restore": "Restore -> Enable-MMAgent -MemoryCompression -PageCombining",
+      "search": "17 memory compression page combining mmagent disable-mmagent"
+    },
+    {
+      "id": "18",
+      "category": "MEM",
+      "title": "Disable Paging Executive",
+      "target": "HKLM\\...\\Memory Management -> DisablePagingExecutive = 1",
+      "restore": "Restore -> DisablePagingExecutive = 0",
+      "search": "18 paging executive disablepagingexecutive kernel ram"
+    },
+    {
+      "id": "19",
+      "category": "MEM",
+      "title": "Large System Cache = 0 (Gaming/App Allocation)",
+      "target": "HKLM\\...\\Memory Management -> LargeSystemCache = 0",
+      "restore": "Restore -> Remove LargeSystemCache",
+      "search": "19 large system cache largesystemcache memory management"
+    },
+    {
+      "id": "20",
+      "category": "MEM",
+      "title": "Primary NVMe Idle Timeout = 0 ms",
+      "target": "powercfg 0012ee47-... / d639518a-e56d-4345-8af2-b9f32fb26109 = 0 ms",
+      "restore": "Restore -> NVMe Idle Timeout AC = 100 ms (Attributes=1)",
+      "search": "20 nvme idle timeout apst d639518a storage"
+    },
+    {
+      "id": "21",
+      "category": "MEM",
+      "title": "Disable NVMe NOPPME (APST Bypass)",
+      "target": "powercfg 0012ee47-... / fc7372b6-ab2d-43ee-8797-15e9841f2cca = 0",
+      "restore": "Restore -> NVMe NOPPME AC = 1 (Enabled, Attributes=1)",
+      "search": "21 nvme noppme apst fc7372b6 storage"
+    },
+    {
+      "id": "22",
+      "category": "MEM",
+      "title": "Disable NTFS Last Access Timestamp",
+      "target": "fsutil.exe behavior set disablelastaccess 1",
+      "restore": "Restore -> fsutil disablelastaccess = 2 (System Managed)",
+      "search": "22 ntfs last access timestamp fsutil disablelastaccess"
+    },
+    {
+      "id": "23",
+      "category": "NET",
+      "title": "USB Root Hub & HID Selective Suspend Bypass",
+      "target": "Enum\\USB\\*\\Device Parameters -> EPM=0, SelectiveSuspendEnabled=0",
+      "restore": "Restore -> USB/HID EPM=1, SelectiveSuspendEnabled=1",
+      "search": "23 usb root hub hid mouse keyboard selective suspend epm"
+    },
+    {
+      "id": "24",
+      "category": "NET",
+      "title": "Disable Network Throttling Index",
+      "target": "Multimedia\\SystemProfile -> NetworkThrottlingIndex = 0xffffffff",
+      "restore": "Restore -> NetworkThrottlingIndex = 10 (0xA)",
+      "search": "24 network throttling index 0xffffffff multimedia"
+    },
+    {
+      "id": "25",
+      "category": "NET",
+      "title": "NIC Power Saving & EEE Bypass",
+      "target": "Class\\{4d36e972-...} -> *EEE=0, PowerSavingMode=0, EnablePME=0",
+      "restore": "Restore -> NIC *EEE=1, PowerSavingMode=1, EnablePME=1",
+      "search": "25 nic power saving eee energy efficient ethernet enablepme"
+    },
+    {
+      "id": "26",
+      "category": "IFEO",
+      "title": "Per-Game IFEO Priority Injector",
+      "target": "Image File Execution Options\\<Exe>\\PerfOptions (Cpu=3|6, Io=3, Page=5)",
+      "restore": "Restore -> Remove IFEO PerfOptions key(s)",
+      "search": "26 ifeo game priority injector perfoptions cpupriorityclass iopriority"
+    }
+  ],
+  "enthusiastTweaks": [
+    {
+      "id": "01",
+      "category": "KERNEL",
+      "title": "Disable Dynamic Tick (bcdedit disabledynamictick = yes)",
+      "target": "bcdedit /set {current} disabledynamictick yes (Reboot)",
+      "restore": "Restore -> bcdedit /deletevalue {current} disabledynamictick",
+      "search": "01 kernel bcdedit dynamic tick disabledynamictick timer"
+    },
+    {
+      "id": "02",
+      "category": "KERNEL",
+      "title": "Enhanced TSC Sync Policy (bcdedit tscsyncpolicy = enhanced)",
+      "target": "bcdedit /set {current} tscsyncpolicy enhanced (Reboot)",
+      "restore": "Restore -> bcdedit /deletevalue {current} tscsyncpolicy",
+      "search": "02 kernel bcdedit tsc sync policy tscsyncpolicy cpu multi core"
+    },
+    {
+      "id": "03",
+      "category": "KERNEL",
+      "title": "CSRSS Input Compositor High Priority (IFEO PerfOptions)",
+      "target": "HKLM\\...\\IFEO\\csrss.exe\\PerfOptions -> Cpu=3, Io=3",
+      "restore": "Restore -> Remove csrss.exe\\PerfOptions",
+      "search": "03 kernel csrss input priority ifeo perfoptions mouse window"
+    },
+    {
+      "id": "04",
+      "category": "KERNEL",
+      "title": "DWM Window Compositor High Priority (IFEO PerfOptions)",
+      "target": "HKLM\\...\\IFEO\\dwm.exe\\PerfOptions -> Cpu=3, Io=3",
+      "restore": "Restore -> Remove dwm.exe\\PerfOptions",
+      "search": "04 kernel dwm desktop window manager priority ifeo perfoptions"
+    },
+    {
+      "id": "05",
+      "category": "KERNEL",
+      "title": "CPU Performance Boost Mode = Aggressive (AC)",
+      "target": "powercfg 54533251-... / be337238-... = 2 (Aggressive AC)",
+      "restore": "Restore -> PerfBoostMode AC = 1 (Enabled)",
+      "search": "05 kernel cpu boost mode aggressive be337238 turbo powercfg"
+    },
+    {
+      "id": "06",
+      "category": "KERNEL",
+      "title": "Zero Foreground Lock Timeout (ForegroundLockTimeout = 0)",
+      "target": "HKCU\\Control Panel\\Desktop -> ForegroundLockTimeout = 0",
+      "restore": "Restore -> ForegroundLockTimeout = 200000",
+      "search": "06 kernel foreground lock timeout focus alt tab delay"
+    },
+    {
+      "id": "07",
+      "category": "KERNEL",
+      "title": "Instant Shell Menus & Fast Clean App Exit",
+      "target": "Desktop -> MenuShowDelay=0, WaitToKill/Hung=2000, AutoEndTasks=1",
+      "restore": "Restore -> MenuShowDelay=400, Remove timeout overrides",
+      "search": "07 kernel menushowdelay waittokillapptimeout hungapptimeout shell fast"
+    },
+    {
+      "id": "08",
+      "category": "NET",
+      "title": "Disable Nagle Algorithm Per-NIC (TcpAckFrequency / TCPNoDelay)",
+      "target": "Tcpip\\Parameters\\Interfaces\\{NIC} -> TcpAckFrequency=1, TCPNoDelay=1",
+      "restore": "Restore -> Remove TcpAckFrequency & TCPNoDelay",
+      "search": "08 net nagle tcpackfrequency tcpnodelay packet latency gaming"
+    },
+    {
+      "id": "09",
+      "category": "NET",
+      "title": "Disable Receive Segment Coalescing (RSC) on Active NICs",
+      "target": "Disable-NetAdapterRsc -Name * (IPv4 & IPv6 RSC Off)",
+      "restore": "Restore -> Enable-NetAdapterRsc -Name *",
+      "search": "09 net rsc receive segment coalescing netadapter packet batch"
+    },
+    {
+      "id": "10",
+      "category": "NET",
+      "title": "Disable NIC Interrupt Moderation (*InterruptModeration = 0)",
+      "target": "Class\\{4d36e972-...}\\*\\ -> *InterruptModeration = 0",
+      "restore": "Restore -> *InterruptModeration = 1 (Enabled)",
+      "search": "10 net nic interrupt moderation ethernet ping jitter"
+    },
+    {
+      "id": "11",
+      "category": "NET",
+      "title": "Disable NIC Ethernet Flow Control (*FlowControl = 0)",
+      "target": "Class\\{4d36e972-...}\\*\\ -> *FlowControl = 0",
+      "restore": "Restore -> *FlowControl = 3 (Rx & Tx Enabled)",
+      "search": "11 net nic flow control pause frames ethernet lan"
+    },
+    {
+      "id": "12",
+      "category": "NET",
+      "title": "TCP Global Stack Tuning (Timestamps Off, ECN Off, Normal)",
+      "target": "Set-NetTCPSetting / netsh int tcp -> Timestamps=Off, ECN=Off",
+      "restore": "Restore -> TCP Timestamps=Enabled/Default, ECN=Default",
+      "search": "12 net tcp timestamps ecn autotuninglevel netsh internet"
+    },
+    {
+      "id": "13",
+      "category": "NET",
+      "title": "Ephemeral TCP Port Range & Fast Reuse (MaxUserPort=65534)",
+      "target": "Tcpip\\Parameters -> MaxUserPort=65534, TcpTimedWaitDelay=30",
+      "restore": "Restore -> Remove MaxUserPort & TcpTimedWaitDelay",
+      "search": "13 net maxuserport tcptimedwaitdelay ephemeral ports socket reuse"
+    },
+    {
+      "id": "14",
+      "category": "NET",
+      "title": "AFD Fast Datagram MTU Thresholds (1500 Bytes)",
+      "target": "AFD\\Parameters -> FastSendDatagramThreshold=1500, FastCopyReceive=1500",
+      "restore": "Restore -> Remove AFD Datagram threshold overrides",
+      "search": "14 net afd fastsenddatagramthreshold mtu 1500 udp datagram"
+    },
+    {
+      "id": "15",
+      "category": "NET",
+      "title": "Release 20% QoS Bandwidth Reserve (NonBestEffortLimit = 0)",
+      "target": "Policies\\Microsoft\\Windows\\Psched -> NonBestEffortLimit = 0",
+      "restore": "Restore -> Remove Psched NonBestEffortLimit",
+      "search": "15 net qos psched nonbesteffortlimit bandwidth limit"
+    },
+    {
+      "id": "16",
+      "category": "STORAGE",
+      "title": "Disable NTFS 8.3 Short Name Generation (disable8dot3 = 1)",
+      "target": "fsutil.exe behavior set disable8dot3 1",
+      "restore": "Restore -> fsutil behavior set disable8dot3 2 (Per-Volume)",
+      "search": "16 storage ntfs 8.3 disable8dot3 fsutil filesystem"
+    },
+    {
+      "id": "17",
+      "category": "STORAGE",
+      "title": "Increase NTFS MFT & Paged Pool Cache (memoryusage = 2)",
+      "target": "fsutil.exe behavior set memoryusage 2",
+      "restore": "Restore -> fsutil behavior set memoryusage 1 (Default)",
+      "search": "17 storage ntfs memoryusage mft paged pool cache fsutil"
+    },
+    {
+      "id": "18",
+      "category": "STORAGE",
+      "title": "Disable SysMain & App Prefetcher for NVMe/SSD (Prefetch=0)",
+      "target": "SysMain Service Disabled + PrefetchParameters\\EnablePrefetcher = 0",
+      "restore": "Restore -> EnablePrefetcher=3, SysMain Automatic & Running",
+      "search": "18 storage sysmain superfetch prefetcher enableprefetcher ssd nvme"
+    },
+    {
+      "id": "19",
+      "category": "STORAGE",
+      "title": "Disable Fast Startup Hybrid Boot (Clean Cold Boots)",
+      "target": "Session Manager\\Power -> HiberbootEnabled = 0 (Reboot)",
+      "restore": "Restore -> HiberbootEnabled = 1 (Fast Startup Enabled)",
+      "search": "19 storage hiberbootenabled fast startup hybrid boot shutdown"
+    },
+    {
+      "id": "20",
+      "category": "STORAGE",
+      "title": "MMCSS SystemResponsiveness = 10% (Low-Jitter Headroom)",
+      "target": "Multimedia\\SystemProfile -> SystemResponsiveness = 10",
+      "restore": "Restore -> SystemResponsiveness = 20 (Windows Default)",
+      "search": "20 storage mmcss systemresponsiveness 10 headroom cpu multimedia"
+    },
+    {
+      "id": "21",
+      "category": "STORAGE",
+      "title": "AHCI Link Power Management = Active (HIPM/DIPM Off AC)",
+      "target": "powercfg 0012ee47-... / 0b2d69d7-... = 0 (Active AC)",
+      "restore": "Restore -> AHCI LPM AC = 1 (HIPM, Attributes=1)",
+      "search": "21 storage ahci link power management 0b2d69d7 sata ssd powercfg"
+    },
+    {
+      "id": "22",
+      "category": "STORAGE",
+      "title": "Disable NTFS Auto-Compression Overhead (disablecompression = 1)",
+      "target": "fsutil.exe behavior set disablecompression 1",
+      "restore": "Restore -> fsutil behavior set disablecompression 0 (Enabled)",
+      "search": "22 storage ntfs disablecompression fsutil filesystem io"
+    },
+    {
+      "id": "23",
+      "category": "INPUT",
+      "title": "1:1 Linear Raw Mouse Curve (Flat SmoothMouseX/YCurve)",
+      "target": "Control Panel\\Mouse -> Speed=0 + Linear SmoothMouseX/YCurve",
+      "restore": "Restore -> Default Windows SmoothMouseX/YCurve & Speed=1",
+      "search": "23 input mouse raw curve smoothmousexcurve smoothmouseycurve 1:1 aim"
+    },
+    {
+      "id": "24",
+      "category": "INPUT",
+      "title": "Keyboard Zero Repeat Delay & Max Repeat Rate",
+      "target": "Control Panel\\Keyboard -> KeyboardDelay = 0, KeyboardSpeed = 31",
+      "restore": "Restore -> KeyboardDelay = 1 (Windows Default)",
+      "search": "24 input keyboard delay speed repeat rate 0 31"
+    },
+    {
+      "id": "25",
+      "category": "INPUT",
+      "title": "Power Plan USB Selective Suspend = Disabled (AC)",
+      "target": "powercfg 2a737441-... / 48e6b7a6-... = 0 (Disabled AC)",
+      "restore": "Restore -> Power Plan USB Selective Suspend AC = 1",
+      "search": "25 input usb selective suspend powercfg 48e6b7a6 2a737441"
+    },
+    {
+      "id": "26",
+      "category": "INPUT",
+      "title": "HD Audio Idle Power Sleep Bypass (Zero DAC Popping)",
+      "target": "Class\\{4d36e96c-...}\\*\\PowerSettings -> IdleTime = 00 00 00 00",
+      "restore": "Restore -> HD Audio IdleTime = 30s (1E 00 00 00)",
+      "search": "26 input hd audio idle power dac crackle pop conservationidletime"
+    },
+    {
+      "id": "27",
+      "category": "INPUT",
+      "title": "Disable Accessibility Hotkey Traps (Toggle & FilterKeys)",
+      "target": "Accessibility\\ToggleKeys & Keyboard Response -> Flags = 58 / 122",
+      "restore": "Restore -> Accessibility ToggleKeys=62, Keyboard Response=126",
+      "search": "27 input accessibility togglekeys filterkeys hotkeys gaming"
+    },
+    {
+      "id": "28",
+      "category": "GPU",
+      "title": "Disable Aero Peek & DWM Thumbnail Cache",
+      "target": "HKCU\\Software\\Microsoft\\Windows\\DWM -> AeroPeek=0, Thumbnails=0",
+      "restore": "Restore -> EnableAeroPeek=1, Remove AlwaysHibernateThumbnails",
+      "search": "28 gpu dwm aero peek thumbnails desktop composition"
+    },
+    {
+      "id": "29",
+      "category": "GPU",
+      "title": "PCI Express ASPM Link State Power Management = Off (AC)",
+      "target": "powercfg 501a4bdf-... / ee12f906-... = 0 (Off AC)",
+      "restore": "Restore -> PCIe ASPM AC = 1 (Moderate Power Savings)",
+      "search": "29 gpu pcie aspm link state power management 501a4bdf ee12f906"
+    },
+    {
+      "id": "30",
+      "category": "GPU",
+      "title": "Multimedia Audio Class High-Priority Scheduling (Tasks\\Audio)",
+      "target": "Multimedia\\SystemProfile\\Tasks\\Audio -> Pri=6, GPU=8, High/High",
+      "restore": "Restore -> Tasks\\Audio Priority=2, Medium, Normal",
+      "search": "30 gpu audio mmcss tasks audio priority high sfio"
+    },
+    {
+      "id": "31",
+      "category": "GPU",
+      "title": "Pro Audio Low-Latency Scheduling Profile (Tasks\\Pro Audio)",
+      "target": "Multimedia\\SystemProfile\\Tasks\\Pro Audio -> Pri=8, GPU=8, High/High",
+      "restore": "Restore -> Tasks\\Pro Audio Priority=1, Medium, Normal",
+      "search": "31 gpu pro audio mmcss daw voip low latency scheduling"
+    },
+    {
+      "id": "32",
+      "category": "GPU",
+      "title": "Win11 DirectX Windowed Optimizations & VRR Enable",
+      "target": "DirectX\\UserGpuPreferences -> SwapEffectUpgrade=1;VRROptimize=1",
+      "restore": "Restore -> SwapEffectUpgradeEnable=0, VRROptimizeEnable=0",
+      "search": "32 gpu directx windowed optimizations vrr swapeffectupgradeenable"
+    }
+  ],
+  "cleanerModules": [
+    {
+      "id": "sys-user-temp",
+      "index": 1,
+      "category": "Cache & System Cleaner",
+      "studioCategory": "system",
+      "title": "User & Windows Temporary Files",
+      "safety": "SAFE",
+      "safetyLabel": "Safe",
+      "presets": [
+        "safe-daily",
+        "deep-system",
+        "gaming-fps"
+      ],
+      "estimated": "~1.45 GB",
+      "targetPreview": "%TEMP%\\* | C:\\Windows\\Temp\\*",
+      "requiresAdmin": true,
+      "defaultChecked": true
+    },
+    {
+      "id": "sys-windows-update",
+      "index": 2,
+      "category": "Cache & System Cleaner",
+      "studioCategory": "system",
+      "title": "Windows Update Download Cache",
+      "safety": "MODERATE",
+      "safetyLabel": "Moderate",
+      "presets": [
+        "deep-system"
+      ],
+      "estimated": "~2.78 GB",
+      "targetPreview": "C:\\Windows\\SoftwareDistribution\\Download\\*",
+      "requiresAdmin": true,
+      "defaultChecked": false
+    },
+    {
+      "id": "sys-delivery-opt",
+      "index": 3,
+      "category": "Cache & System Cleaner",
+      "studioCategory": "system",
+      "title": "Delivery Optimization Cache",
+      "safety": "SAFE",
+      "safetyLabel": "Safe",
+      "presets": [
+        "safe-daily",
+        "deep-system",
+        "gaming-fps"
+      ],
+      "estimated": "~1.88 GB",
+      "targetPreview": "C:\\Windows\\ServiceProfiles\\NetworkService\\AppData\\Local\\Microsoft\\Windows\\DeliveryOptimization\\Cache",
+      "requiresAdmin": true,
+      "defaultChecked": true
+    },
+    {
+      "id": "sys-shader-cache",
+      "index": 4,
+      "category": "Cache & System Cleaner",
+      "studioCategory": "system",
+      "title": "DirectX, NVIDIA, AMD & Intel Shader Cache",
+      "safety": "SAFE",
+      "safetyLabel": "Safe",
+      "presets": [
+        "safe-daily",
+        "deep-system",
+        "gaming-fps"
+      ],
+      "estimated": "~1.12 GB",
+      "targetPreview": "%LOCALAPPDATA%\\D3DSCache\\* | %LOCALAPPDATA%\\NVIDIA\\DXCache\\*",
+      "requiresAdmin": false,
+      "defaultChecked": true
+    },
+    {
+      "id": "sys-wer-dumps",
+      "index": 5,
+      "category": "Cache & System Cleaner",
+      "studioCategory": "system",
+      "title": "Windows Error Reports (WER) & Crash Minidumps",
+      "safety": "SAFE",
+      "safetyLabel": "Safe",
+      "presets": [
+        "safe-daily",
+        "deep-system",
+        "gaming-fps"
+      ],
+      "estimated": "~640 MB",
+      "targetPreview": "C:\\ProgramData\\Microsoft\\Windows\\WER\\ReportArchive\\* | C:\\ProgramData\\Microsoft\\Windows\\WER\\ReportQueue\\*",
+      "requiresAdmin": true,
+      "defaultChecked": true
+    },
+    {
+      "id": "sys-thumb-icon-cache",
+      "index": 6,
+      "category": "Cache & System Cleaner",
+      "studioCategory": "system",
+      "title": "Explorer Thumbnail & Icon Cache",
+      "safety": "SAFE",
+      "safetyLabel": "Safe",
+      "presets": [
+        "safe-daily",
+        "deep-system"
+      ],
+      "estimated": "~320 MB",
+      "targetPreview": "%LOCALAPPDATA%\\Microsoft\\Windows\\Explorer\\thumbcache_*.db",
+      "requiresAdmin": false,
+      "defaultChecked": true
+    },
+    {
+      "id": "sys-prefetch-logs",
+      "index": 7,
+      "category": "Cache & System Cleaner",
+      "studioCategory": "system",
+      "title": "Stale Prefetch (>14 Days) & CBS Logs",
+      "safety": "MODERATE",
+      "safetyLabel": "Moderate",
+      "presets": [
+        "deep-system"
+      ],
+      "estimated": "~480 MB",
+      "targetPreview": "C:\\Windows\\Prefetch\\*.pf (>14 days) | C:\\Windows\\Logs\\CBS\\*.log",
+      "requiresAdmin": true,
+      "defaultChecked": false
+    },
+    {
+      "id": "sys-winsxs-dism",
+      "index": 8,
+      "category": "Cache & System Cleaner",
+      "studioCategory": "system",
+      "title": "WinSxS Component Store (DISM Cleanup)",
+      "safety": "MODERATE",
+      "safetyLabel": "Moderate",
+      "presets": [
+        "deep-system"
+      ],
+      "estimated": "~3.52 GB",
+      "targetPreview": "C:\\Windows\\WinSxS (Component Store)",
+      "requiresAdmin": true,
+      "defaultChecked": false
+    },
+    {
+      "id": "sys-recycle-bin",
+      "index": 9,
+      "category": "Cache & System Cleaner",
+      "studioCategory": "system",
+      "title": "Empty Recycle Bin Across All Drives",
+      "safety": "SAFE",
+      "safetyLabel": "Safe",
+      "presets": [
+        "safe-daily",
+        "deep-system",
+        "gaming-fps"
+      ],
+      "estimated": "~1.17 GB",
+      "targetPreview": "C:\\$Recycle.Bin | D:\\$Recycle.Bin",
+      "requiresAdmin": false,
+      "defaultChecked": true
+    },
+    {
+      "id": "app-edge-cache",
+      "index": 10,
+      "category": "Cache & System Cleaner",
+      "studioCategory": "browsers",
+      "title": "Microsoft Edge Cache (Sign-Ins Kept)",
+      "safety": "SAFE",
+      "safetyLabel": "Safe",
+      "presets": [
+        "safe-daily",
+        "deep-system",
+        "gaming-fps"
+      ],
+      "estimated": "~890 MB",
+      "targetPreview": "%LOCALAPPDATA%\\Microsoft\\Edge\\User Data\\Default\\Cache\\* | Code Cache\\*",
+      "requiresAdmin": false,
+      "defaultChecked": true
+    },
+    {
+      "id": "app-chrome-brave-cache",
+      "index": 11,
+      "category": "Cache & System Cleaner",
+      "studioCategory": "browsers",
+      "title": "Google Chrome & Brave Cache (Sign-Ins Kept)",
+      "safety": "SAFE",
+      "safetyLabel": "Safe",
+      "presets": [
+        "safe-daily",
+        "deep-system",
+        "gaming-fps"
+      ],
+      "estimated": "~1.31 GB",
+      "targetPreview": "%LOCALAPPDATA%\\Google\\Chrome\\User Data\\*\\Cache\\* | Brave-Browser\\*\\Cache\\*",
+      "requiresAdmin": false,
+      "defaultChecked": true
+    },
+    {
+      "id": "app-firefox-cache",
+      "index": 12,
+      "category": "Cache & System Cleaner",
+      "studioCategory": "browsers",
+      "title": "Mozilla Firefox Cache2",
+      "safety": "SAFE",
+      "safetyLabel": "Safe",
+      "presets": [
+        "safe-daily",
+        "deep-system"
+      ],
+      "estimated": "~540 MB",
+      "targetPreview": "%LOCALAPPDATA%\\Mozilla\\Firefox\\Profiles\\*\\cache2\\*",
+      "requiresAdmin": false,
+      "defaultChecked": true
+    },
+    {
+      "id": "app-discord-steam-spotify",
+      "index": 13,
+      "category": "Cache & System Cleaner",
+      "studioCategory": "browsers",
+      "title": "Discord, Spotify & Steam App Cache",
+      "safety": "SAFE",
+      "safetyLabel": "Safe",
+      "presets": [
+        "safe-daily",
+        "deep-system",
+        "gaming-fps"
+      ],
+      "estimated": "~1.64 GB",
+      "targetPreview": "%APPDATA%\\discord\\Cache\\* | Spotify\\Storage | Steam\\appcache\\httpcache",
+      "requiresAdmin": false,
+      "defaultChecked": true
+    },
+    {
+      "id": "app-vscode-cache",
+      "index": 14,
+      "category": "Cache & System Cleaner",
+      "studioCategory": "browsers",
+      "title": "VS Code & Electron Cache",
+      "safety": "SAFE",
+      "safetyLabel": "Safe",
+      "presets": [
+        "deep-system"
+      ],
+      "estimated": "~710 MB",
+      "targetPreview": "%APPDATA%\\Code\\Cache\\* | %APPDATA%\\Code\\CachedData\\*",
+      "requiresAdmin": false,
+      "defaultChecked": false
+    },
+    {
+      "id": "maint-ssd-retrim",
+      "index": 15,
+      "category": "Cache & System Cleaner",
+      "studioCategory": "maintenance",
+      "title": "NVMe/SATA SSD Optimization & ReTrim",
+      "safety": "SAFE",
+      "safetyLabel": "Safe",
+      "presets": [
+        "deep-system",
+        "gaming-fps"
+      ],
+      "estimated": "Optimize",
+      "targetPreview": "System Drive (Optimize-Volume -ReTrim)",
+      "requiresAdmin": true,
+      "defaultChecked": false
+    },
+    {
+      "id": "priv-dns-mru",
+      "index": 16,
+      "category": "Privacy & Recent Files",
+      "studioCategory": "privacy",
+      "title": "Flush DNS, Clipboard & Recent Files History",
+      "safety": "SAFE",
+      "safetyLabel": "Safe",
+      "presets": [
+        "safe-daily",
+        "privacy-debloat",
+        "gaming-fps"
+      ],
+      "estimated": "~45 MB",
+      "targetPreview": "%APPDATA%\\Microsoft\\Windows\\Recent\\* | DNS Cache | Clipboard",
+      "requiresAdmin": false,
+      "defaultChecked": true
+    }
+  ]
+}

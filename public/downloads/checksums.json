@@ -1,0 +1,12 @@
+{
+  "version": "3.2",
+  "builtAt": "2026-12-09T19:43:47.739Z",
+  "algorithm": "SHA-256",
+  "files": {
+    "WinX-Utility.ps1": "064e3eef758e7dfc5e02571ecf58f6ab97ae7f6aa224e43bdb8e0c07e89dac35",
+    "WinX-Utility-Bundle.zip": "531a5a537aee7228175f473e64f97072de23608203b9978f8735ca24c003ae27",
+    "run.ps1": "ff3be755b918e22d5dc666214b58e5e2c8714b8e12329119985f071108ce96bd",
+    "WinX-Launcher.cmd": "fbbe999bde8be4fe025f3a95caaf06798ab459babd2f53101aa617e70d7ea4cd",
+    "WinX.ico": "130f2a4ec389431969ee3b25932b8f1f308641b5871063c6c322458409bf5139"
+  }
+}

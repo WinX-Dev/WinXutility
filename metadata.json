@@ -1,0 +1,8 @@
+{
+  "name": "Tweak V3.2",
+  "description": "WinX Tweak - Windows Tweaks Tool",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}
